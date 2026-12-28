@@ -101,18 +101,31 @@ window.Store = (function(){
         if(c && c.info && Date.now() - c.at < 3600000) return c.info;
       }catch(e){}
     }
-    const res = await fetch(REL_API, {headers:{'Accept':'application/vnd.github+json'}, cache:'no-store'});
-    if(!res.ok) throw new Error('http ' + res.status);
-    const j = await res.json();
-    const tag = j.tag_name || '';
+    let raw = null;
+    try{
+      if(window.AndroidBridge && AndroidBridge.checkUpdate){
+        raw = JSON.parse(AndroidBridge.checkUpdate());
+      }
+    }catch(e){ raw = {ok:false, error:'bridge: ' + (e && e.message || e)}; }
+    if(!raw){
+      try{
+        const res = await fetch(REL_API, {headers:{'Accept':'application/vnd.github+json'}, cache:'no-store'});
+        if(!res.ok) return {ok:false, error:'HTTP ' + res.status, http: res.status, version:'', available:false};
+        raw = await res.json();
+        raw = {ok:true, tag: raw.tag_name || '', source:'web',
+               url: ((raw.assets||[]).filter(function(a){ return /\.apk$/i.test(a.name||''); })[0]||{}).browser_download_url || '',
+               size: ((raw.assets||[]).filter(function(a){ return /\.apk$/i.test(a.name||''); })[0]||{}).size || 0};
+      }catch(e){
+        return {ok:false, error:'مفيش نت (' + ((e && e.message) || 'fetch') + ')', http:0, version:'', available:false};
+      }
+    }
+    if(!raw.ok) return {ok:false, error: raw.error || ('HTTP ' + (raw.http||0)), http: raw.http||0, version:'', available:false};
+    const tag = raw.tag || '';
     const m = tag.match(/v?(\d+\.\d+\.\d+)/);
     const ver = m ? m[1] : '';
-    const apk = (j.assets || []).filter(function(a){ return /\.apk$/i.test(a.name||''); })[0];
     const info = {
-      version: ver, code: verCode(ver),
-      url: apk ? apk.browser_download_url : '',
-      size: apk ? apk.size : 0,
-      tag: tag, notes: j.body || '', checkedAt: Date.now(),
+      ok:true, version: ver, code: verCode(ver), url: raw.url || '', size: raw.size || 0,
+      tag: tag, source: raw.source || '', checkedAt: Date.now(),
       available: verCode(ver) > localCode()
     };
     try{ localStorage.setItem(LS_UPD, JSON.stringify({at:Date.now(), info:info})); }catch(e){}

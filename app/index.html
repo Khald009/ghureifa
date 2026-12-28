@@ -6,6 +6,28 @@
 <meta name="theme-color" content="#F4F1EA">
 <meta name="color-scheme" content="light dark">
 <title>رِواق</title>
+<script>
+window.__errs = [];
+window.__showErr = function(msg){
+  try{
+    var el = document.getElementById('errbar');
+    if(!el){ el = document.createElement('div'); el.id='errbar'; document.body.appendChild(el); }
+    el.textContent = 'خطأ: ' + msg;
+    el.style.display = 'block';
+    clearTimeout(window.__errT);
+    window.__errT = setTimeout(function(){ el.style.display='none'; }, 8000);
+  }catch(e){}
+};
+window.onerror = function(m, s, l){
+  window.__errs.push(String(m) + ' @' + l);
+  if(window.__showErr) window.__showErr(String(m) + ' @' + l);
+};
+window.addEventListener('unhandledrejection', function(e){
+  var r = e && e.reason; var msg = (r && (r.message || r)) || 'promise';
+  window.__errs.push('promise: ' + msg);
+  if(window.__showErr) window.__showErr('promise: ' + msg);
+});
+</script>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="core/theme.css">
 <link rel="stylesheet" href="core/app.css">

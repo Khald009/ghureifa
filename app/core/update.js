@@ -78,9 +78,10 @@
     busy = false;
     setBtn('تحديث', false);
 
-    if(failed || !info || !info.version){
-      note('مفيش نت — مقدرتش أفحص التحديث. جرّب تاني.', 'bad');
-      App.toast('مفيش نت — مقدرتش أفحص التحديث');
+    if(failed || !info || !info.ok || !info.version){
+      const why = (info && info.error) ? info.error : (failed ? 'خطأ في الفحص' : 'رد غير متوقع من السيرفر');
+      note('الفحص فشل: ' + why, 'bad');
+      App.toast('الفحص فشل: ' + why);
       return;
     }
     if(!info.available){
@@ -99,11 +100,14 @@
     }
   }
 
-  function mount(root){
-    const btn = root.querySelector('[data-upd]');
-    if(!btn) return;
-    btn.addEventListener('click', function(e){ e.preventDefault(); check(); });
-  }
+  function mount(root){ /* binding is delegated below so it works even if mount is skipped */ }
+
+  document.addEventListener('click', function(e){
+    const b = e.target.closest('[data-upd],#upd-btn');
+    if(!b) return;
+    e.preventDefault();
+    check();
+  }, true);
 
   /* called from the Android side */
   window.__updStage = function(stage, arg){

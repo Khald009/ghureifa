@@ -84,7 +84,8 @@
     const dl = root.querySelector('#diag-line');
     if(dl && window.__scrollInfo){
       const d = window.__scrollInfo();
-      dl.textContent = 'h=' + d.innerH + ' doc=' + d.docH + ' y=' + d.scrollY + ' ovY=' + d.htmlOverflowY + '/' + d.bodyOverflowY + ' · ' + d.ua;
+      const errs = (window.__errs || []).slice(-3).join(' | ');
+      dl.textContent = 'h=' + d.innerH + ' doc=' + d.docH + ' y=' + d.scrollY + ' ovY=' + d.htmlOverflowY + '/' + d.bodyOverflowY + ' · ' + d.ua + (errs ? ' · errors: ' + errs : ' · errors: none');
     }
     const ub = root.querySelector('#upd-btn');
     if(ub) ub.addEventListener('click', function(){ Upd.check(); });

@@ -199,6 +199,13 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public String platform() { return "android"; }
 
+        /* ---------- app update check (native: no CORS, real error codes) ---------- */
+        @JavascriptInterface
+        public String checkUpdate() {
+            return UpdateCheck.run();
+        }
+
+
         /* ---------- Google account ---------- */
         @JavascriptInterface
         public String googleStatus() {
