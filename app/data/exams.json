@@ -50,6 +50,63 @@
      "text": "بدائيات النواة: خلية واحدة دايمًا، نمو أسرع، جدار خلوي غالبًا موجود، مفيش نواة (بدلها منطقة نووية)، ريبوسومات أصغر، DNA دائري، مفيش ميتوكوندريا ولا عضيات، تكاثر لا جنسي، أمثلة: البكتيريا والآركيا.\nحقيقيات النواة: خلية واحدة أو متعددة، نمو أبطأ نسبيًا، الجدار الخلوي ممكن يكون موجود، النواة موجودة، ريبوسومات أكبر، DNA خطي، ميتوكوندريا وعضيات موجودة، تكاثر لا جنسي وجنسي، أمثلة: الخلية النباتية والحيوانية.\nProkaryotes: always unicellular, faster growth, cell wall usually present, no nucleus (a nucleoid region instead), smaller ribosomes, circular DNA, no mitochondria or organelles, asexual reproduction. Examples: bacteria and archaea.\nEukaryotes: unicellular or multicellular, slower growth, cell wall may be present, nucleus present, larger ribosomes, linear DNA, mitochondria and organelles present, asexual and sexual reproduction. Examples: plant and animal cells."
     }
    ]
+  },
+  {
+   "id": "zoo205-l2",
+   "title": "Zoo 205 محاضرة ٢",
+   "subject": "Cell Biology & Genetics",
+   "slides": [
+    {
+     "id": "mem1",
+     "kind": "memo",
+     "text": "الغشاء الخلوي (البلازما) بيحيط بالخلية ويفصل محتوياتها عن الوسط اللي حواليها، وبيتحكم في مرور المواد من وإلى الخلية.\nالدهون في الغشاء أغلبها فوسفوليبيدات وكوليسترول ودهون سكرية.\nكل جزيء دهن ليه جزء بيذوب في الماء (محب للماء / قطبي)، وجزء بيذوب في الدهون والمذيبات الدهنية (كاره للماء / غير قطبي).\nThe plasma membrane surrounds the cell, separates its contents from the outside, and controls what enters and leaves the cell.\nMost membrane lipids are phospholipids, cholesterol and glycolipids.\nEach lipid molecule has a part that dissolves in water (hydrophilic, polar) and a part that dissolves in fats (hydrophobic, nonpolar)."
+    },
+    {
+     "id": "mem2",
+     "kind": "memo",
+     "text": "بروتينات الغشاء نوعين:\n١) بروتينات مدمجة: أغلبها بتخترق الغشاء من الداخل للخارج، وبعضها بيدخل جزء من الغشاء. بتكوّن فتحات بتمر منها المواد الذايبة في الماء وخصوصًا الأيونات، وبعضها بيشتغل حامل للمواد الكبيرة اللي مش بتذوب في الماء.\n٢) بروتينات سطحية (محيطية): موجودة على سطح الغشاء، ووظيفتها إنزيمية.\nMembrane proteins are two types:\n1) Integral proteins: most pass through the membrane from inside to outside, others enter part of it. They form pores that let water-soluble substances pass, especially ions, and some act as carriers for large substances that do not dissolve in water.\n2) Surface (peripheral) proteins: on the membrane surface, with an enzymatic function."
+    },
+    {
+     "id": "mem3",
+     "kind": "memo",
+     "text": "الغشاء فيه كمية صغيرة من الكربوهيدرات، عبارة عن سلاسل قصيرة من السكريات الأحادية.\nلو اتصلت ببروتين اسمها جليكوبروتينات، ولو اتصلت بدهون اسمها جليكوليبدات.\nThe membrane has a small amount of carbohydrates: short chains of monosaccharides.\nAttached to proteins they are glycoproteins, attached to lipids they are glycolipids."
+    },
+    {
+     "id": "mem4",
+     "kind": "memo",
+     "text": "الوظيفة الأساسية للغشاء الخلوي: إنه يتحكم في مرور المواد من وإلى الخلية، ويمنع انتشار البروتوبلازم برة الخلية، عن طريق ظاهرة مهمة اسمها النفاذية الاختيارية.\nThe primary function of the membrane is to control the passage of materials to and from the cell, and to stop protoplasm from spreading outside the cell, through selective permeability."
+    },
+    {
+     "id": "mem5",
+     "kind": "memo",
+     "text": "العالم: ألتمان أول واحد وصف الميتوكوندريا في الخلايا العصبية. وموجودة في كل خلايا الحيوان ما عدا كرات الدم الحمراء الناضجة، وبتتسمى بيت طاقة الخلية.\nالتركيب: من برة غشاء أملس، وجواه غشاء داخلي بيتطبق على نفسه في أماكن كتير ويكوّن نتوءات اسمها cristae، بتمتد جوه مادة الميتوكوندريا (matrix) وتقسم التجويف الداخلي تقسيم غير كامل لغرف صغيرة. بين الغشاءين مسافة رفيعة.\nيعني فيها تجويفين: خارجي بين الغشاءين، وداخلي محاط بالغشاء الداخلي ومليان بالـmatrix.\nوفيها حبيبات دقيقة منتظمة على الـcristae، ودي عبارة عن تجمعات إنزيمات التنفس.\nScientist: Altmann was the first to describe mitochondria, in nerve cells. They are in all animal cells except mature red blood cells, and are called the energy houses of the cell.\nStructure: a smooth outer membrane, and inside it an inner membrane folded into cristae that reach into the matrix and divide the inner cavity incompletely into small chambers. A thin space separates the two membranes.\nSo it has two chambers: an outer one between the membranes, and an inner one lined by the inner membrane and filled with the matrix.\nFine granules lie along the cristae: these are collections of respiratory enzymes."
+    },
+    {
+     "id": "mem6",
+     "kind": "memo",
+     "text": "وظائف الميتوكوندريا:\n١) مركز التنفس في الخلية، لأنها فيها إنزيمات التنفس.\n٢) بتنتج حبيبات zymogen في خلايا البنكرياس، يعني إنزيمات بتتستخدم في الهضم برة الخلية.\n٣) بتلعب دور مهم في تكوين بياض المح (الألبومين) في البيض.\nMitochondria functions:\n1) They are the respiratory centers of the cell because they contain respiratory enzymes.\n2) They produce zymogen granules in pancreatic cells: enzymes used in digestion outside the cell.\n3) They play an important role in forming yolk albumin in eggs."
+    },
+    {
+     "id": "mem7",
+     "kind": "memo",
+     "text": "العالم: كاميلو جولجي وصف تركيب شبكي في الخلايا العصبية للفقاريات، وبعد كده سمّوه جهاز جولجي.\nالتركيب:\n(أ) عدد من الأكياس الطويلة المفلطحة الممتدة موازية لبعضها (cisternae).\n(ب) مجموعة فجوات كبيرة على طرف الأكياس، وبيعُتقد إنها بتنتج من انتفاخات في الأكياس.\n(ج) مجموعات من الحويصلات الصغيرة.\nScientist: Camillo Golgi described a reticular structure in the nerve cells of vertebrates, later called the Golgi apparatus.\nStructure:\n(A) Long flattened sacs running parallel to each other (cisternae).\n(B) Large vacuoles at the edge of the sacs, believed to arise from bulges in the sacs.\n(C) Clusters of small vesicles."
+    },
+    {
+     "id": "mem8",
+     "kind": "memo",
+     "text": "وظائف جهاز جولجي:\n١) بيكوّن الجسم القمي في الحيوان المنوي.\n٢) تكوين الإفرازات في الغدد خارجية الإفراز، زي الببسين في خلايا المعدة، والعصارة الصفراوية في خلايا الكبد.\n٣) مركز تكوين المخاط في الخلايا.\n٤) بيشارك في إفراز إنزيمات الفوسفاتيز الحمضي والقاعدي.\n٥) بيفرز الحبيبات الملوّنة اللي بتظهر مع الكبر.\n٦) بيفرز الحبيبات الدهنية في الخلايا العصبية.\n٧) بيساهم في تكوين فيتامين C.\n٨) إفراز السائل الألبوميني في المفاصل.\n٩) تكوين مينا الأسنان.\n١٠) المكان الوحيد لتكوين السكريات المعقدة (polysaccharides).\nGolgi apparatus functions:\n1) Forms the apical body in sperm.\n2) Forms secretions in exocrine glands, like pepsin in stomach cells and bile in liver cells.\n3) It is the center for mucus formation in cells.\n4) It takes part in secreting acid and basic phosphatase enzymes.\n5) It secretes the colored granules that appear with old age.\n6) It secretes fatty granules in nerve cells.\n7) It contributes to forming vitamin C.\n8) It secretes albuminous fluid in the joints.\n9) It forms tooth enamel.\n10) It is the only site for making complex polysaccharides."
+    },
+    {
+     "id": "mem9",
+     "kind": "memo",
+     "text": "العالم: بورتر أثبت إن السيتوبلازم فيه تركيب رفيع اسمه الشبكة الإندوبلازمية، وموجودة في كل خلايا الحيوان ما عدا كرات الدم الحمراء الناضجة.\nنوعين:\n١) الخشنة (الحبيبية): عليها حبيبات دقيقة غنية بالـRNA والبروتين اسمها ريبوسومات، وبتنتشر في الخلايا النامية والخلايا اللي بتكوّن بروتين. وظيفتها تكوين البروتينات.\n٢) الملساء (بدون حبيبات): مفيش عليها ريبوسومات، وموجودة في الخلايا الطلائية الملونة في الشبكية وخلايا العضلات الإرادية. وظيفتها إزالة السموم من الجسم وتكوين المركبات الدهنية.\nالنوعين ممكن يوجدوا مع بعض في خلية واحدة، زي خلايا الكبد.\nScientist: Porter showed that the cytoplasm has a delicate structure called the endoplasmic reticulum, found in all animal cells except mature red blood cells.\nTwo types:\n1) Rough (granular): covered with fine granules rich in RNA and protein, the ribosomes. Common in developing cells and protein-forming cells. Function: forming proteins.\n2) Smooth (non-granular): no ribosomes. Found in the colored epithelial cells of the retina and in voluntary muscle cells. Function: removing toxins and making fatty compounds.\nBoth types may exist together in one cell, like liver cells."
+    },
+    {
+     "id": "mem10",
+     "kind": "memo",
+     "text": "الريبوسومات موجودة في كل خلايا الحيوان ما عدا كرات الدم الحمراء الناضجة.\nتركيبها: RNA ريبوسومي وبروتينات، وبتتكون من وحدتين: وحدة صغيرة بتقرأ الـmRNA، ووحدة كبيرة بتضم الأحماض الأمينية.\nوظيفتها: تكوين البروتين، بتجمّع الأحماض الأمينية في سلسلة عديدة الببتيد.\nممكن تكون حرة في السيتوبلازم أو متصلة بالشبكة الإندوبلازمية الخشنة، والنوع ده كتير في الخلايا اللي بتفرز بروتين زي الهرمونات أو إنزيمات الهضم.\nRibosomes are in all animal cells except mature red blood cells.\nStructure: ribosomal RNA and proteins, made of two units: a small unit that reads mRNA and a large unit that joins amino acids.\nFunction: making proteins, by assembling amino acids into a polypeptide chain.\nThey may be free in the cytoplasm or attached to the rough endoplasmic reticulum, and this type is abundant in cells that secrete proteins such as hormones or digestive enzymes."
+    }
+   ]
   }
  ]
 }
