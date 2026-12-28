@@ -14,7 +14,7 @@
       return `
         <button class="room-card" data-go="/rooms/${r.id}" style="--hue:${r.hue||'#B8452F'}">
           <span class="room-card__wash"></span>
-          <span class="room-card__icon">${Icons.ytLogo}</span>
+          <span class="room-card__icon">${Icons[r.icon]||Icons.rooms}</span>
           <span class="room-card__arrow">${Icons.chev}</span>
           <span class="room-card__name">${esc(r.name)}</span>
           <span class="room-card__meta"><span class="num">${n}</span> قناة</span>
@@ -49,15 +49,25 @@
         <div class="hero__pattern">${patternSvg()}</div>
         <h2>أهلًا ${esc(app.owner||'')}</h2>
         <p>${esc(app.hero||'')}</p>
-        <button class="btn btn--primary" data-go="/rooms">${Icons.rooms}<span>افتح الغرف</span></button>
+        <button class="btn btn--primary" data-go="/org">${Icons.rooms}<span>افتح الغرف</span></button>
         <div class="hero__stats">
           <div class="hero__stat"><b class="num">${chans.length}</b><span>قناة</span></div>
           <div class="hero__stat"><b class="num">${rooms.length}</b><span>غرفة</span></div>
           <div class="hero__stat"><b class="num">${modules.length}</b><span>قسم</span></div>
         </div>
       </div>
-      <div class="section-head"><h3>الغرف</h3><span class="count">${rooms.length}</span></div>
-      <div class="room-grid stagger">${roomCards}</div>
+      <div class="org-wrap">
+        <button class="org-card" data-go="/org">
+          <span class="org-card__wash"></span>
+          <span class="org-card__icon">${Icons.ytLogo}</span>
+          <span class="org-card__body">
+            <span class="org-card__kicker">ابدأ من هنا</span>
+            <span class="org-card__title">غرفة التنظيم</span>
+            <span class="org-card__meta"><span class="num">${rooms.length}</span> غرفة · <span class="num">${chans.length}</span> قناة</span>
+          </span>
+          <span class="org-card__arrow">${Icons.chev}</span>
+        </button>
+      </div>
       ${modules.length?`<div class="section-head"><h3>أقسام</h3></div><div class="room-grid stagger">${cards}</div>`:''}
       ${recents}
       <div class="footnote">غريفة · الإصدار ${esc(app.version||'')}</div>

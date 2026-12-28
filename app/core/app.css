@@ -69,8 +69,8 @@ h2.subtitle{font-size:14px;font-weight:400;color:var(--muted);margin:0 0 18px;ma
 .room-card{min-width:0;position:relative;overflow:hidden;border-radius:var(--r-lg);padding:16px 15px 15px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-1);text-align:start;display:flex;flex-direction:column;min-height:132px;transition:transform .18s var(--ease),box-shadow .25s var(--ease)}
 .room-card:active{transform:scale(.982)}
 .room-card__wash{position:absolute;inset:0;opacity:.14;background:var(--hue,#B8452F)}
-.room-card__icon{position:relative;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;margin-bottom:auto;box-shadow:0 6px 16px -8px rgba(0,0,0,.45)}
-.room-card__icon svg{width:23px;height:16.5px;display:block}
+.room-card__icon{position:relative;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;background:var(--hue,#B8452F);margin-bottom:auto;box-shadow:0 6px 14px -8px var(--hue,#B8452F)}
+.room-card__icon svg{width:19px;height:19px}
 .room-card__name{position:relative;font-weight:600;font-size:15.5px;letter-spacing:-.015em;margin-top:16px;line-height:1.3}
 .room-card__meta{position:relative;font-size:11.5px;color:var(--muted);margin-top:2px}
 .room-card__arrow{position:absolute;inset-inline-end:14px;top:16px;color:var(--hue,#B8452F);opacity:.9}
@@ -94,8 +94,8 @@ h2.subtitle{font-size:14px;font-weight:400;color:var(--muted);margin:0 0 18px;ma
 /* ============ room page ============ */
 .room-hero{position:relative;overflow:hidden;border-radius:var(--r-xl);padding:22px 20px;margin:6px 0 20px;background:var(--surface);border:1px solid var(--line)}
 .room-hero__wash{position:absolute;inset:0;opacity:.1;background:var(--hue,#B8452F)}
-.room-hero__icon{position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff;margin-bottom:14px;box-shadow:0 8px 18px -10px rgba(0,0,0,.5)}
-.room-hero__icon svg{width:27px;height:19.3px;display:block}
+.room-hero__icon{position:relative;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--hue,#B8452F);color:#fff;margin-bottom:14px}
+.room-hero__icon svg{width:23px;height:23px}
 .room-hero h1{position:relative;font-size:26px;margin:0 0 6px;letter-spacing:-.03em;font-weight:700;line-height:1.2}
 .room-hero p{position:relative;margin:0;font-size:13.5px;color:var(--ink-2);max-width:44ch}
 .room-hero__count{position:relative;margin-top:14px;display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);white-space:nowrap}
@@ -126,7 +126,7 @@ h2.subtitle{font-size:14px;font-weight:400;color:var(--muted);margin:0 0 18px;ma
 .linkish{color:var(--brick);font-weight:600;font-size:12.5px}
 .chan-actions{display:flex;flex-direction:column;gap:8px;margin-bottom:26px}
 .room-pill{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:999px;background:color-mix(in srgb, var(--hue,#B8452F) 12%, transparent);color:var(--hue,#B8452F);font-size:12.5px;font-weight:600}
-.room-pill svg{width:19px;height:13.6px;flex:0 0 auto}
+.room-pill svg{width:15px;height:15px}
 .sibling-row{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .sibling-row::-webkit-scrollbar{display:none}
 .sibling{flex:0 0 auto;width:96px;scroll-snap-align:start;text-align:center}
@@ -194,3 +194,26 @@ html,body{overflow-x:hidden}
 .upd-card__text{display:flex;flex-direction:column;gap:3px;min-width:0}
 .upd-card__text b{font-size:13.5px;font-weight:600}
 .upd-card__text span{font-size:11.5px;color:var(--muted);line-height:1.5}
+
+/* ---- org room: the front door ---- */
+.org-wrap{margin:4px 0 22px}
+.org-card{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:start;padding:18px;border-radius:24px;background:linear-gradient(140deg,#1B1A19,#2C2724);color:#fff;overflow:hidden;box-shadow:0 20px 36px -24px rgba(0,0,0,.7)}
+.org-card:active{transform:scale(.994)}
+.org-card__wash{position:absolute;inset:0;background:radial-gradient(120% 100% at 100% 0%,rgba(255,0,0,.30),transparent 62%)}
+.org-card__icon{position:relative;flex:0 0 auto;width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 20px -12px rgba(0,0,0,.8)}
+.org-card__icon svg{width:31px;height:22.1px;display:block}
+.org-card__body{position:relative;display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.org-card__kicker{font-size:10.5px;letter-spacing:.08em;color:rgba(255,255,255,.6)}
+.org-card__title{font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.org-card__meta{font-size:12px;color:rgba(255,255,255,.72);margin-top:2px}
+.org-card__arrow{position:relative;color:rgba(255,255,255,.65);display:flex}
+.org-card__arrow svg{width:18px;height:18px}
+
+.org-hero{position:relative;border-radius:24px;padding:22px;background:linear-gradient(155deg,#1B1A19,#332D29);color:#fff;overflow:hidden;margin-bottom:20px}
+.org-hero__icon{position:relative;width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center;margin-bottom:14px;box-shadow:0 12px 24px -14px rgba(0,0,0,.85)}
+.org-hero__icon svg{width:33px;height:23.6px;display:block}
+.org-hero h1{position:relative;font-size:26px;margin:0 0 6px;letter-spacing:-.03em;font-weight:700}
+.org-hero p{position:relative;margin:0;font-size:13.5px;color:rgba(255,255,255,.74);max-width:46ch;line-height:1.65}
+.org-hero__stats{position:relative;display:flex;gap:22px;margin-top:16px}
+.org-hero__stats b{display:block;font-size:20px;font-weight:700;line-height:1.1}
+.org-hero__stats span{font-size:11.5px;color:rgba(255,255,255,.66)}

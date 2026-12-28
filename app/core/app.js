@@ -79,7 +79,7 @@ window.App = (function(){
     const items = sections.filter(s=>s.tab);
     const activeSection = ctx.section;
     tabs.innerHTML = items.map(s=>{
-      const active = (s.id===activeSection);
+      const active = (s.id===activeSection) || ((s.tabAlias||[]).indexOf(activeSection) >= 0);
       const href = s.tabPath || ('/'+s.id);
       return '<button class="tab" data-go="'+href+'" aria-current="'+(active?'true':'false')+'">'+(Icons[s.icon]||'')+'<span>'+s.tabTitle+'</span></button>';
     }).join('');
