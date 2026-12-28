@@ -32,8 +32,10 @@ cp -r "$ROOT/app/." "$ROOT/assets/"
 
 # 3. resources
 "$BT/aapt2" compile --dir "$ROOT/android/res" -o "$OUT/res.zip"
+VC=$(python3 -c "v='$VER'.split('.');v=(v+['0','0','0'])[:3];print(int(v[0])*10000+int(v[1])*100+int(v[2]))")
 "$BT/aapt2" link -o "$OUT/base.apk" -I "$AJ" --manifest "$ROOT/android/AndroidManifest.xml" \
-  -R "$OUT/res.zip" --java "$OUT/gen" --min-sdk-version 24 --target-sdk-version 34 --auto-add-overlay
+  -R "$OUT/res.zip" --java "$OUT/gen" --min-sdk-version 24 --target-sdk-version 34 --auto-add-overlay \
+  --version-name "$VER" --version-code "$VC"
 
 # 4. java -> dex
 "$JAVA_HOME/bin/javac" -source 17 -target 17 -classpath "$AJ" -d "$OUT/classes" $(find "$OUT/gen" "$ROOT/android/java" -name '*.java')
