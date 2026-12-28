@@ -7,7 +7,7 @@ window.App = (function(){
 
   function registerSection(sec){
     sections.push(sec);
-    (sec.routes||[]).forEach(r=>routes.push({pattern:r.path, render:r.render, section:sec.id, chrome:r.chrome}));
+    (sec.routes||[]).forEach(r=>routes.push({pattern:r.path, render:r.render, mount:r.mount, section:sec.id, chrome:r.chrome}));
     return sec;
   }
   function match(path){

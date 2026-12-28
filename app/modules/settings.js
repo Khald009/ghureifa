@@ -31,6 +31,17 @@
         <span class="chip chip--line"><span class="num">${Store.rooms().length}</span> غرفة</span>
       </div>
       <div class="divider"></div>
+      <div class="section-head"><h3>حساب جوجل</h3></div>
+      <div class="sync-box">
+        <div class="sync-box__row"><span>الحالة</span><b id="ga-state">بيتفحص…</b></div>
+        <div class="sync-box__row"><span>قنوات مشتركة</span><b id="ga-count" class="num">—</b></div>
+        <div class="sync-box__row"><span>آخر مزامنة</span><b id="ga-when">—</b></div>
+        <button class="btn btn--primary btn--block" id="ga-connect" style="margin-top:12px">اربط حسابك</button>
+        <button class="btn btn--ghost btn--block" id="ga-sync" style="margin-top:8px">مزامنة الاشتراكات</button>
+        <button class="btn btn--ghost btn--block" id="ga-out" style="margin-top:8px">تسجيل خروج</button>
+        <p class="sync-box__note" id="ga-note">لما تربط حسابك، القايمة بتعكس اشتراكاتك الحقيقية، وتقدر تلغي اشتراك من هنا.</p>
+      </div>
+      <div class="divider"></div>
       <div class="section-head"><h3>التحديث</h3></div>
       <div class="sync-box">
         <div class="sync-box__row"><span>النسخة الحالية</span><b>v<span class="num">${esc(app.version||'')}</span></b></div>
@@ -54,6 +65,21 @@
     try{ return new Date(t).toLocaleString('ar-EG', {day:'numeric', month:'long', hour:'2-digit', minute:'2-digit'}); }
     catch(e){ return t.slice(0,16).replace('T',' '); }
   }
+  function gaPaint(root){
+    const st = root.querySelector('#ga-state');
+    if(!st) return;
+    const s = GA.status();
+    const n = GA.subsMap() ? Object.keys(GA.subsMap()).length : 0;
+    const at = GA.subsAt();
+    st.textContent = !s.native ? 'مش متاح في النسخة دي' : (s.connected ? 'مربوط' : 'مش مربوط');
+    root.querySelector('#ga-count').textContent = n ? String(n) : '—';
+    root.querySelector('#ga-when').textContent = at ? new Date(at).toLocaleString('ar-EG', {day:'numeric', month:'long', hour:'2-digit', minute:'2-digit'}) : '—';
+    const c = root.querySelector('#ga-connect');
+    c.textContent = s.connected ? 'الحساب مربوط' : 'اربط حسابك';
+    c.disabled = !!s.connected || !s.native;
+    root.querySelector('#ga-sync').style.display = s.connected ? '' : 'none';
+    root.querySelector('#ga-out').style.display = s.connected ? '' : 'none';
+  }
   function mountSettings(root){
     const dl = root.querySelector('#diag-line');
     if(dl && window.__scrollInfo){
@@ -69,6 +95,23 @@
         latest.textContent = info && info.version ? ('v' + info.version) : ('v' + (app.version||''));
       }).catch(function(){ latest.textContent = 'مش متاح دلوقتي'; });
     }
+    const gc = root.querySelector('#ga-connect');
+    if(gc) gc.addEventListener('click', function(){ if(!GA.signIn()) App.toast('الربط مش متاح'); });
+    const gs = root.querySelector('#ga-sync');
+    if(gs) gs.addEventListener('click', function(){
+      gs.disabled = true; gs.textContent = 'بيزامن…';
+      GA.sync().then(function(r){
+        gs.disabled = false; gs.textContent = 'مزامنة الاشتراكات';
+        if(r && r.ok){ App.toast('اتزامنت الاشتراكات'); gaPaint(root); App.render(); }
+        else App.toast((r && r.error) || 'المزامنة فشلت');
+      });
+    });
+    const go = root.querySelector('#ga-out');
+    if(go) go.addEventListener('click', function(){
+      GA.signOut(); App.toast('اتعمل تسجيل خروج'); gaPaint(root); App.render();
+    });
+    if(window.GA) gaPaint(root);
+
     const btn = root.querySelector('#sync-btn');
     const note = root.querySelector('#sync-note');
     const when = root.querySelector('#sync-when');

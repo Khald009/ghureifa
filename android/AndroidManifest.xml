@@ -7,13 +7,19 @@
   <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher"
       android:hardwareAccelerated="true" android:allowBackup="true" android:supportsRtl="true"
       android:usesCleartextTraffic="false">
-    <activity android:name=".MainActivity" android:exported="true"
+    <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask"
         android:configChanges="orientation|screenSize|keyboardHidden|uiMode|screenLayout|smallestScreenSize"
         android:theme="@android:style/Theme.Light.NoTitleBar"
         android:windowSoftInputMode="adjustResize">
       <intent-filter>
         <action android:name="android.intent.action.MAIN"/>
         <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <data android:scheme="com.instinct.ghureifa" android:host="oauth2redirect"/>
       </intent-filter>
     </activity>
     <receiver android:name=".InstallReceiver" android:exported="false"/>

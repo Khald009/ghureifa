@@ -41,7 +41,7 @@ sed -e "s/android:versionCode=\"[0-9]*\"/android:versionCode=\"$VC\"/" \
   -R "$OUT/res.zip" --java "$OUT/gen" --min-sdk-version 24 --target-sdk-version 34 --auto-add-overlay
 
 # 4. java -> dex
-"$JAVA_HOME/bin/javac" -source 17 -target 17 -classpath "$AJ" -d "$OUT/classes" $(find "$OUT/gen" "$ROOT/android/java" -name '*.java')
+"$JAVA_HOME/bin/javac" -encoding UTF-8 -source 17 -target 17 -classpath "$AJ" -d "$OUT/classes" $(find "$OUT/gen" "$ROOT/android/java" -name '*.java')
 "$BT/d8" --lib "$AJ" --min-api 24 --output "$OUT/dex" $(find "$OUT/classes" -name '*.class')
 
 # 5. package

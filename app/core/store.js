@@ -28,8 +28,12 @@ window.Store = (function(){
   function get(){ return data || BUNDLED; }
   function rooms(){ return (get().rooms||[]).slice().sort((a,b)=>(a.order||99)-(b.order||99)); }
   function room(id){ return (get().rooms||[]).find(r=>r.id===id); }
-  function channels(){ return get().channels||[]; }
-  function channel(id){ return channels().find(c=>c.id===id); }
+  function allChannels(){ return get().channels||[]; }
+  function subsFilter(){
+    try{ return (window.GA && GA.subsMap) ? GA.subsMap() : null; }catch(e){ return null; }
+  }
+  function channels(){ const all = allChannels(); const m = subsFilter(); return m ? all.filter(c=>m[c.id]) : all; }
+  function channel(id){ return allChannels().find(c=>c.id===id); }
   function byRoom(roomId){ return channels().filter(c=>(c.rooms||[]).includes(roomId)); }
   function news(){ return (get().news||[]).slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))); }
   function syncedAt(){ return localStorage.getItem(LS.synced) || ''; }
@@ -150,6 +154,6 @@ window.Store = (function(){
     const r = recents().filter(x=>x!==id); r.unshift(id);
     localStorage.setItem(LS.recents, JSON.stringify(r.slice(0,6)));
   }
-  return {load, get, rooms, room, channels, channel, byRoom, news, sync, syncedAt, onChange, checkUpdate, startUpdate, verCode, localCode, cmpVer,
+  return {load, get, rooms, room, channels, allChannels, channel, byRoom, news, sync, syncedAt, onChange, checkUpdate, startUpdate, verCode, localCode, cmpVer,
           theme, setTheme, applyTheme, recents, pushRecent, base};
 })();

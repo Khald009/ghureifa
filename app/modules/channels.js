@@ -79,6 +79,23 @@
     });
   }
 
+
+  function gaActions(c){
+    if(!window.GA) return '';
+    const st = GA.status();
+    if(!st.connected) return '';
+    const sid = GA.subId(c.id);
+    if(sid){
+      return `
+        <div class="chan-actions" style="margin-bottom:10px">
+          <button class="btn btn--ghost" data-unsub="${esc(c.id)}">${Icons.users}<span>إلغاء الاشتراك</span></button>
+          <button class="btn btn--ghost" data-open="${esc(c.url||('https://www.youtube.com/'+(c.handle||'')))}">${Icons.youtube}<span>الجرس</span></button>
+        </div>
+        <p class="sync-box__note" style="margin:-4px 0 12px">إعداد الجرس (كل الإشعارات / مخصّص / بدون) بيتظبط من يوتيوب نفسه — الزرار بيفتح صفحة القناة هناك.</p>`;
+    }
+    return `<div class="chan-actions" style="margin-bottom:10px"><button class="btn btn--primary" data-sub="${esc(c.id)}">${Icons.users}<span>اشتراك</span></button></div>`;
+  }
+
   function renderChannel(ctx){
     const c = Store.channel(ctx.params.id);
     if(!c) return `<div class="empty">${Icons.empty}<p>القناة غير موجودة</p></div>`;
@@ -111,6 +128,7 @@
       <p class="chan-desc">${esc(c.summary||c.description||'القناة دي ملهاش وصف مكتوب على يوتيوب.')}</p>
       ${(c.summary&&c.description)?`<details style="margin:-10px 0 20px"><summary class="linkish" style="cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:4px">وصف القناة الأصلي <span style="font-size:10px">▾</span></summary><p class="chan-desc" style="margin:10px 0 0;font-size:13px;color:var(--muted)">${esc(c.description)}</p></details>`:''}
       ${tags?`<div class="chan-stats" style="margin-top:-6px">${tags}</div>`:''}
+      ${gaActions(c)}
       <div class="chan-actions">
         <button class="btn btn--primary" data-open="${esc(c.url||('https://www.youtube.com/'+(c.handle||'')))}">${Icons.youtube}<span>افتح القناة في يوتيوب</span></button>
         ${primaryRoom?`<button class="btn btn--ghost" data-go="/rooms/${primaryRoom.id}">${Icons.rooms}<span>كل غرفة «${esc(primaryRoom.name)}»</span></button>`:''}
@@ -153,6 +171,33 @@
     input.addEventListener('input', ()=>paint(input.value));
     setTimeout(()=>input.focus(), 250);
   }
+
+  document.addEventListener('click', function(e){
+    const un = e.target.closest('[data-unsub]');
+    const sub = e.target.closest('[data-sub]');
+    if(un){
+      e.preventDefault();
+      const id = un.getAttribute('data-unsub');
+      const c = Store.channel(id) || {};
+      if(!confirm('تلغي الاشتراك في «' + (c.name||'') + '»؟')){
+        return;
+      }
+      un.disabled = true;
+      GA.unsubscribe(id).then(function(r){
+        if(r && r.ok){ App.toast('اتلغى الاشتراك'); App.render(); }
+        else { un.disabled = false; App.toast((r && r.error) || 'مقدرناش نلغي الاشتراك'); }
+      });
+    }
+    if(sub){
+      e.preventDefault();
+      const id = sub.getAttribute('data-sub');
+      sub.disabled = true;
+      GA.subscribe(id).then(function(r){
+        if(r && r.ok){ App.toast('تم الاشتراك'); App.render(); }
+        else { sub.disabled = false; App.toast((r && r.error) || 'مقدرناش نشترك'); }
+      });
+    }
+  });
 
   App.registerSection({
     id:'channels', title:'الغرف', tabTitle:'الغرف', icon:'rooms', hue:'#0C5C73', order:10, tab:true, tabPath:'/rooms', tabAlias:['org'],

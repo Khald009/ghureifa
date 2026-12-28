@@ -27,11 +27,13 @@ import java.net.URL;
 public class MainActivity extends Activity {
     private WebView web;
     static MainActivity current;
+    private GoogleApi gapi;
 
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         current = this;
+        gapi = new GoogleApi(this);
         if (Build.VERSION.SDK_INT >= 21) {
             getWindow().setStatusBarColor(Color.parseColor("#F4F1EA"));
         }
@@ -62,6 +64,27 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Bridge(), "AndroidBridge");
         web.loadUrl("file:///android_asset/index.html");
         setContentView(web);
+        handleRedirect(getIntent());
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleRedirect(intent);
+    }
+
+    private void handleRedirect(Intent intent) {
+        if (intent == null || intent.getData() == null) return;
+        final String uri = intent.getData().toString();
+        if (!uri.startsWith("com.instinct.ghureifa:")) return;
+        new Thread(new Runnable() {
+            public void run() {
+                String err = gapi.finish(uri);
+                js(err == null ? "window.__gaStage&&window.__gaStage('connected')"
+                               : "window.__gaStage&&window.__gaStage('error','" + err.replace("'", " ") + "')");
+            }
+        }).start();
     }
 
     @Override
@@ -175,6 +198,47 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public String platform() { return "android"; }
+
+        /* ---------- Google account ---------- */
+        @JavascriptInterface
+        public String googleStatus() {
+            try {
+                return new org.json.JSONObject().put("connected", gapi.connected())
+                        .put("clientId", GoogleApi.CLIENT_ID).toString();
+            } catch (Exception e) { return "{\"connected\":false}"; }
+        }
+
+        @JavascriptInterface
+        public void googleSignIn() {
+            try {
+                Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(gapi.authUrl()));
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(i);
+            } catch (Exception e) {
+                js("window.__gaStage&&window.__gaStage('error','مفيش متصفح')");
+            }
+        }
+
+        @JavascriptInterface
+        public String googleSignOut() {
+            gapi.signOut();
+            return "{\"ok\":true}";
+        }
+
+        @JavascriptInterface
+        public String googleSubscriptions() {
+            return gapi.subscriptions().toString();
+        }
+
+        @JavascriptInterface
+        public String googleUnsubscribe(String subId) {
+            return gapi.unsubscribe(subId).toString();
+        }
+
+        @JavascriptInterface
+        public String googleSubscribe(String channelId) {
+            return gapi.subscribe(channelId).toString();
+        }
 
         @JavascriptInterface
         public int versionCode() {
