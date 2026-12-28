@@ -10,6 +10,11 @@
     return `<span class="${cls} avatar--fallback">${esc(initial)}</span>`;
   }
 
+  function mountRooms(root){
+    const nb = root.querySelector('#new-room');
+    if(nb) nb.addEventListener('click', function(){ roomSheet(null); });
+  }
+
   function renderRooms(){
     const rooms = Store.rooms();
     const total = Store.channels().length;
@@ -30,7 +35,13 @@
       <button class="btn btn--ghost btn--block" data-go="/search" style="justify-content:flex-start;margin-bottom:18px">
         ${Icons.search}<span>ابحث في <span class="num">${total}</span> قناة</span>
       </button>
-      <div class="room-grid stagger">${cards}</div>
+      <div class="room-grid stagger">${cards}
+        <button class="room-card room-card--new" id="new-room">
+          <span class="room-card__icon" style="background:transparent;border:1.5px dashed var(--line-strong);color:var(--muted)">${Icons.plus}</span>
+          <span class="room-card__name">غرفة جديدة</span>
+          <span class="room-card__meta">اعملها بنفسك وسمّيها واختار أيقونتها</span>
+        </button>
+      </div>
     `;
   }
 
@@ -46,39 +57,260 @@
       </button>`;
   }
 
+  const ICON_CHOICES = ['rooms','play','atom','chart','palette','clapper','mosque','book','pulse','lang','sprout','gamepad','heart','globe','leaf','sparkle','coins','tag','layers','users','book2','ytRoom'];
+  const HUES = ['#0C5C73','#B8452F','#2F6B4F','#6B4A8C','#A8761F','#8C3A5E','#2C5F8A','#5A5A66'];
+
+  /* ---------- bottom sheet ---------- */
+  function sheet(opts){
+    const wrap = document.createElement('div');
+    wrap.className = 'sheet-wrap';
+    wrap.innerHTML = `
+      <div class="sheet-bd" data-sheet-x></div>
+      <div class="sheet" role="dialog" aria-modal="true">
+        <span class="sheet__grip"></span>
+        <div class="sheet__head">
+          <h3>${esc(opts.title||'')}</h3>
+          <button class="icon-btn" data-sheet-x aria-label="قفل">${Icons.close}</button>
+        </div>
+        <div class="sheet__body"></div>
+      </div>`;
+    document.body.appendChild(wrap);
+    requestAnimationFrame(function(){ wrap.classList.add('on'); });
+    function close(){ wrap.classList.remove('on'); setTimeout(function(){ wrap.remove(); }, 230); }
+    wrap.querySelectorAll('[data-sheet-x]').forEach(function(b){ b.addEventListener('click', close); });
+    if(opts.body) opts.body(wrap.querySelector('.sheet__body'), close);
+    return {el:wrap, close:close};
+  }
+
+  /* ---------- room create / edit ---------- */
+  function roomSheet(roomId){
+    const isNew = !roomId;
+    const r = isNew ? {name:'', icon:'rooms', hue:'#0C5C73'} : (Store.room(roomId) || {});
+    sheet({
+      title: isNew ? 'غرفة جديدة' : 'تعديل الغرفة',
+      body: function(box, close){
+        box.innerHTML = `
+          <label class="field"><span>اسم الغرفة</span>
+            <input id="rs-name" type="text" maxlength="40" placeholder="مثال: الرياضة" value="${esc(r.name||'')}">
+          </label>
+          <p class="sheet__label">الأيقونة</p>
+          <div class="icon-pick" id="rs-icons">
+            ${ICON_CHOICES.map(k=>`<button class="icon-pick__b${k===(r.icon||'rooms')?' is-on':''}" data-icon="${k}" style="--hue:${esc(r.hue||'#0C5C73')}">${Icons[k]||Icons.rooms}</button>`).join('')}
+          </div>
+          <p class="sheet__label">اللون</p>
+          <div class="hue-pick" id="rs-hues">
+            ${HUES.map(h=>`<button class="hue-pick__b${h===(r.hue||'#0C5C73')?' is-on':''}" data-hue="${h}" style="background:${h}"></button>`).join('')}
+          </div>
+          <div class="sheet__foot">
+            <button class="btn btn--primary btn--block" id="rs-save">${isNew?'اعمل الغرفة':'احفظ'}</button>
+          </div>`;
+        let icon = r.icon || 'rooms', hue = r.hue || '#0C5C73';
+        box.querySelector('#rs-icons').addEventListener('click', function(e){
+          const b = e.target.closest('[data-icon]'); if(!b) return;
+          icon = b.getAttribute('data-icon');
+          box.querySelectorAll('#rs-icons .icon-pick__b').forEach(function(x){ x.classList.toggle('is-on', x===b); });
+        });
+        box.querySelector('#rs-hues').addEventListener('click', function(e){
+          const b = e.target.closest('[data-hue]'); if(!b) return;
+          hue = b.getAttribute('data-hue');
+          box.querySelectorAll('#rs-hues .hue-pick__b').forEach(function(x){ x.classList.toggle('is-on', x===b); });
+          box.querySelectorAll('#rs-icons .icon-pick__b').forEach(function(x){ x.style.setProperty('--hue', hue); });
+        });
+        box.querySelector('#rs-save').addEventListener('click', function(){
+          const name = (box.querySelector('#rs-name').value || '').trim();
+          if(!name){ App.toast('اكتب اسم للغرفة'); return; }
+          if(isNew){ const id = Store.createRoom({name:name, icon:icon, hue:hue}); close(); App.navigate('/rooms/'+id); }
+          else { Store.updateRoom(roomId, {name:name, icon:icon, hue:hue}); close(); }
+        });
+        setTimeout(function(){ const i = box.querySelector('#rs-name'); if(i && isNew) i.focus(); }, 250);
+      }
+    });
+  }
+
+  /* ---------- add channels sheet ---------- */
+  function addSheet(roomId, onDone){
+    sheet({
+      title:'أضف قنوات للغرفة',
+      body: function(box, close){
+        box.innerHTML = `
+          <div class="sheet__search">
+            ${Icons.search}
+            <input id="as-q" type="search" inputmode="search" placeholder="ابحث باسم القناة…" autocomplete="off">
+          </div>
+          <div class="sheet__list" id="as-list"></div>
+          <div class="sheet__foot"><button class="btn btn--primary btn--block" id="as-done">تم</button></div>`;
+        const q = box.querySelector('#as-q'), listEl = box.querySelector('#as-list');
+        const all = Store.channels();
+        function paint(){
+          const term = (q.value||'').trim().toLowerCase();
+          const inRoom = {};
+          Store.byRoom(roomId).forEach(function(c){ inRoom[c.id] = 1; });
+          const list = (term ? all.filter(function(c){
+            return ((c.name||'')+' '+(c.tagline||'')+' '+(c.description||'')).toLowerCase().indexOf(term) >= 0;
+          }) : all).slice(0, 80);
+          listEl.innerHTML = list.length ? list.map(function(c){
+            const on = !!inRoom[c.id];
+            return `<button class="pick${on?' is-on':''}" data-pick="${esc(c.id)}">
+              ${avatar(c,'sm')}
+              <span class="pick__meta"><span class="pick__name">${esc(c.name)}</span><span class="pick__sub">${esc(c.tagline||'')}</span></span>
+              <span class="pick__box">${on?Icons.check:Icons.plus}</span>
+            </button>`;
+          }).join('') : `<div class="empty">${Icons.empty}<p>مفيش نتائج</p></div>`;
+        }
+        paint();
+        q.addEventListener('input', paint);
+        listEl.addEventListener('click', function(e){
+          const b = e.target.closest('[data-pick]'); if(!b) return;
+          const id = b.getAttribute('data-pick');
+          const inRoom = Store.byRoom(roomId).some(function(c){ return c.id === id; });
+          if(inRoom) Store.removeFromRoom(roomId, id); else Store.addToRoom(roomId, id);
+          const nowOn = !inRoom;
+          b.classList.toggle('is-on', nowOn);
+          b.querySelector('.pick__box').innerHTML = nowOn ? Icons.check : Icons.plus;
+        });
+        box.querySelector('#as-done').addEventListener('click', function(){ close(); if(onDone) onDone(); });
+      }
+    });
+  }
+
+  /* ---------- room page ---------- */
+  function rowCard(c, roomId){
+    const fav = Store.isFav(roomId, c.id);
+    return `
+      <div class="chan-row" data-chan="${esc(c.id)}">
+        <button class="chan-row__main" data-go="/channel/${esc(c.id)}">
+          ${avatar(c,'md')}
+          <span class="chan-card__meta">
+            <span class="chan-card__name">${esc(c.name)}</span>
+            <span class="chan-card__sub">${esc(c.tagline||(c.subs? c.subs+' مشترك':''))}</span>
+          </span>
+        </button>
+        <span class="chan-row__tools">
+          <button class="icon-btn${fav?' is-fav':''}" data-fav="${esc(c.id)}" data-room="${esc(roomId)}" aria-label="مفضلة">${Icons.star}</button>
+          <button class="icon-btn" data-del="${esc(c.id)}" data-room="${esc(roomId)}" aria-label="شيل من الغرفة">${Icons.close}</button>
+        </span>
+      </div>`;
+  }
+
   function renderRoom(ctx){
     const r = Store.room(ctx.params.id);
     if(!r) return `<div class="empty">${Icons.empty}<p>الغرفة غير موجودة</p></div>`;
     const list = Store.byRoom(r.id);
-    const first = list.slice(0, 60).map(chanCard).join('');
+    const favSet = Store.favs(r.id);
+    const favN = list.filter(function(c){ return favSet.indexOf(c.id) >= 0; }).length;
+    const hiddenN = Store.hiddenInRoom(r.id).length;
     return `
       <div class="room-hero" style="--hue:${r.hue||'#B8452F'}">
         <span class="room-hero__wash"></span>
         <span class="room-hero__icon">${Icons[r.icon]||Icons.rooms}</span>
+        ${Store.isCustom(r.id) ? `<button class="room-hero__edit icon-btn" id="room-edit" aria-label="تعديل الغرفة">${Icons.pencil}</button>` : ''}
         <h1>${esc(r.name)}</h1>
         <p>${esc(r.description||'')}</p>
-        <span class="room-hero__count">${Icons.users}<span><span class="num">${list.length}</span> قناة</span></span>
+        <span class="room-hero__count">${Icons.users}<span><span class="num" id="room-count">${list.length}</span> قناة</span></span>
       </div>
-      <div class="chan-grid stagger" id="room-grid">${first}</div>
-      ${list.length > 60 ? `<button class="btn btn--ghost btn--block" id="more" style="margin-top:14px">شوف باقي القنوات (<span class="num">${list.length-60}</span>)</button>` : ''}
-      ${list.length === 0 ? `<div class="empty">${Icons.empty}<p>لسه مفيش قنوات في الغرفة دي</p></div>` : ''}
+      <div class="seg" id="room-seg">
+        <button class="seg__b is-on" data-mode="all">الكل <b class="num">${list.length}</b></button>
+        <button class="seg__b" data-mode="fav">${Icons.star}المفضلة <b class="num">${favN}</b></button>
+      </div>
+      <div class="chan-grid" id="room-grid"></div>
+      <div id="room-more-wrap"></div>
+      <div class="room-tools">
+        <button class="btn btn--primary btn--block" id="room-add">${Icons.plus}<span>أضف قنوات للغرفة</span></button>
+        ${Store.isCustom(r.id) ? `<button class="btn btn--ghost btn--block" id="room-del">${Icons.trash}<span>امسح الغرفة</span></button>` : ''}
+        <div id="room-restore-wrap">${hiddenN ? `<button class="btn btn--ghost btn--block" id="room-restore">استرجع اللي شلته (<span class="num">${hiddenN}</span>)</button>` : ''}</div>
+      </div>
     `;
   }
 
   function mountRoom(root, ctx){
-    const list = Store.byRoom(ctx.params.id);
+    const roomId = ctx.params.id;
     const grid = root.querySelector('#room-grid');
-    const more = root.querySelector('#more');
-    if(!grid || !more) return;
-    let shown = 60;
-    more.addEventListener('click', function(){
-      grid.insertAdjacentHTML('beforeend', list.slice(shown, shown + 60).map(chanCard).join(''));
-      shown += 60;
-      if(shown >= list.length){ more.remove(); }
-      else { more.innerHTML = 'شوف باقي القنوات (<span class="num">' + (list.length - shown) + '</span>)'; }
-    });
-  }
+    const seg = root.querySelector('#room-seg');
+    const moreWrap = root.querySelector('#room-more-wrap');
+    if(!grid || !seg) return;
+    let mode = 'all', shown = 0;
 
+    function listFor(m){
+      const all = Store.byRoom(roomId);
+      if(m === 'fav'){ const f = Store.favs(roomId); return all.filter(function(c){ return f.indexOf(c.id) >= 0; }); }
+      return all;
+    }
+    function paintCounts(){
+      const all = Store.byRoom(roomId);
+      const f = Store.favs(roomId);
+      const favN = all.filter(function(c){ return f.indexOf(c.id) >= 0; }).length;
+      const bAll = seg.querySelector('[data-mode="all"] b');
+      const bFav = seg.querySelector('[data-mode="fav"] b');
+      if(bAll) bAll.textContent = String(all.length);
+      if(bFav) bFav.textContent = String(favN);
+      const rc = root.querySelector('#room-count');
+      if(rc) rc.textContent = String(all.length);
+    }
+    function paintMore(total){
+      const left = total - shown;
+      moreWrap.innerHTML = left > 0 ? `<button class="btn btn--ghost btn--block" id="more">شوف باقي القنوات (<span class="num">${left}</span>)</button>` : '';
+      const b = moreWrap.querySelector('#more');
+      if(b) b.addEventListener('click', function(){
+        const list = listFor(mode);
+        const chunk = list.slice(shown, shown + 60);
+        grid.insertAdjacentHTML('beforeend', chunk.map(function(c){ return rowCard(c, roomId); }).join(''));
+        shown += chunk.length;
+        paintMore(list.length);
+      });
+    }
+    function paint(){
+      const list = listFor(mode);
+      shown = Math.min(60, list.length);
+      grid.innerHTML = list.length ? list.slice(0, shown).map(function(c){ return rowCard(c, roomId); }).join('')
+        : `<div class="empty">${Icons.empty}<p>${mode === 'fav' ? 'مفيش قنوات في المفضلة لسه — دوس النجمة جنب أي قناة' : 'لسه مفيش قنوات في الغرفة دي — دوس «أضف قنوات»'}</p></div>`;
+      paintMore(list.length);
+      paintCounts();
+    }
+    paint();
+
+    seg.addEventListener('click', function(e){
+      const b = e.target.closest('[data-mode]'); if(!b) return;
+      mode = b.getAttribute('data-mode');
+      seg.querySelectorAll('.seg__b').forEach(function(x){ x.classList.toggle('is-on', x === b); });
+      paint();
+      window.scrollTo({top: Math.max(0, (root.querySelector('#room-seg').getBoundingClientRect().top + window.scrollY) - 70)});
+    });
+
+    const addBtn = root.querySelector('#room-add');
+    if(addBtn) addBtn.addEventListener('click', function(){ addSheet(roomId, function(){ paint(); }); });
+
+    const editBtn = root.querySelector('#room-edit');
+    if(editBtn) editBtn.addEventListener('click', function(){ roomSheet(roomId); });
+
+    const delBtn = root.querySelector('#room-del');
+    if(delBtn) delBtn.addEventListener('click', function(){
+      const r = Store.room(roomId) || {};
+      if(!confirm('تمسح غرفة «' + (r.name||'') + '»؟ القنوات نفسها مش هتتأثر.')) return;
+      Store.deleteRoom(roomId);
+      App.navigate('/rooms', {replace:true});
+    });
+
+    const restoreWrap = root.querySelector('#room-restore-wrap');
+    function bindRestore(){
+      const b = restoreWrap.querySelector('#room-restore');
+      if(!b) return;
+      b.addEventListener('click', function(){
+        Store.restoreRoom(roomId);
+        restoreWrap.innerHTML = '';
+        paint();
+        App.toast('رجّعت القنوات اللي شلتها');
+      });
+    }
+    bindRestore();
+    grid.__afterChange = function(){
+      const n = Store.hiddenInRoom(roomId).length;
+      if(n && !restoreWrap.querySelector('#room-restore')){
+        restoreWrap.innerHTML = `<button class="btn btn--ghost btn--block" id="room-restore">استرجع اللي شلته (<span class="num">${n}</span>)</button>`;
+        bindRestore();
+      }
+      paintCounts();
+    };
+  }
 
   function gaActions(c){
     if(!window.GA) return '';
@@ -129,6 +361,10 @@
       ${(c.summary&&c.description)?`<details style="margin:-10px 0 20px"><summary class="linkish" style="cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:4px">وصف القناة الأصلي <span style="font-size:10px">▾</span></summary><p class="chan-desc" style="margin:10px 0 0;font-size:13px;color:var(--muted)">${esc(c.description)}</p></details>`:''}
       ${tags?`<div class="chan-stats" style="margin-top:-6px">${tags}</div>`:''}
       ${gaActions(c)}
+      ${primaryRoom ? `<div class="chan-actions" style="margin-bottom:8px">
+        <button class="btn btn--ghost" data-fav="${esc(c.id)}" data-room="${esc(primaryRoom.id)}">${Icons.star}<span>${Store.isFav(primaryRoom.id, c.id) ? 'شيل من المفضلة' : 'أضف للمفضلة'}</span></button>
+        <button class="btn btn--ghost" data-del="${esc(c.id)}" data-room="${esc(primaryRoom.id)}">${Icons.close}<span>شيل من غرفة «${esc(primaryRoom.name)}»</span></button>
+      </div>` : ''}
       <div class="chan-actions">
         <button class="btn btn--primary" data-open="${esc(c.url||('https://www.youtube.com/'+(c.handle||'')))}">${Icons.youtube}<span>افتح القناة في يوتيوب</span></button>
         ${primaryRoom?`<button class="btn btn--ghost" data-go="/rooms/${primaryRoom.id}">${Icons.rooms}<span>كل غرفة «${esc(primaryRoom.name)}»</span></button>`:''}
@@ -173,6 +409,51 @@
   }
 
   document.addEventListener('click', function(e){
+    const favB = e.target.closest('[data-fav]');
+    if(favB){
+      e.preventDefault();
+      const id = favB.getAttribute('data-fav');
+      const rid = favB.getAttribute('data-room');
+      const now = Store.toggleFav(rid, id);
+      favB.classList.toggle('is-fav', now);
+      const row = favB.closest('.chan-row');
+      if(row){ const host = document.getElementById('room-grid'); if(host && host.__afterChange) host.__afterChange(); }
+      const segEl = document.getElementById('room-seg');
+      if(segEl){
+        const all = Store.byRoom(rid), f = Store.favs(rid);
+        const n = all.filter(function(c){ return f.indexOf(c.id) >= 0; }).length;
+        const b = segEl.querySelector('[data-mode="fav"] b'); if(b) b.textContent = String(n);
+        const rc = document.getElementById('room-count'); if(rc) rc.textContent = String(all.length);
+      }
+      if(!row){ App.render(); }
+      App.toast(now ? 'اتضافت للمفضلة' : 'اتشالت من المفضلة');
+      return;
+    }
+    const delB = e.target.closest('[data-del]');
+    if(delB){
+      e.preventDefault();
+      const id = delB.getAttribute('data-del');
+      const rid = delB.getAttribute('data-room');
+      const ch = Store.channel(id) || {};
+      if(!confirm('تشيل «' + (ch.name||'') + '» من الغرفة دي؟')) return;
+      Store.removeFromRoom(rid, id);
+      const row = delB.closest('.chan-row');
+      if(row){
+        row.remove();
+        const segEl = document.getElementById('room-seg');
+        if(segEl){
+          const all = Store.byRoom(rid), f = Store.favs(rid);
+          const bAll = segEl.querySelector('[data-mode="all"] b'); if(bAll) bAll.textContent = String(all.length);
+          const bFav = segEl.querySelector('[data-mode="fav"] b'); if(bFav) bFav.textContent = String(all.filter(function(c){ return f.indexOf(c.id) >= 0; }).length);
+        }
+        const rc = document.getElementById('room-count'); if(rc) rc.textContent = String(Store.byRoom(rid).length);
+        const host = document.getElementById('room-grid');
+        if(host && host.__afterChange) host.__afterChange();
+        if(!Store.byRoom(rid).length) App.render();
+      } else { App.render(); }
+      App.toast('اتشالت من الغرفة');
+      return;
+    }
     const un = e.target.closest('[data-unsub]');
     const sub = e.target.closest('[data-sub]');
     if(un){
@@ -202,7 +483,7 @@
   App.registerSection({
     id:'channels', title:'الغرف', tabTitle:'الغرف', icon:'rooms', hue:'#0C5C73', order:10, tab:true, tabPath:'/rooms', tabAlias:['org'],
     routes:[
-      {path:'/rooms', render: renderRooms},
+      {path:'/rooms', render: renderRooms, mount: mountRooms},
       {path:'/rooms/:id', render: renderRoom, mount: mountRoom},
       {path:'/channel/:id', render: renderChannel},
       {path:'/search', render: renderSearch, mount: mountSearch}
