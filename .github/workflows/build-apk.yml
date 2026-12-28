@@ -1,0 +1,58 @@
+name: build-apk
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-35 build-tools;34.0.0'
+
+      - name: Read version
+        id: ver
+        run: echo "version=$(python3 -c "import json;print(json.load(open('app/data/app.json'))['version'])")" >> $GITHUB_OUTPUT
+
+      - name: Build APK
+        env:
+          KEYSTORE_PATH: ${{ runner.temp }}/ghureifa.jks
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          chmod +x build.sh
+          ./build.sh
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ghureifa-apk
+          path: build/ghureifa-*.apk
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}-${{ github.run_id }}
+          name: غريفة v${{ steps.ver.outputs.version }} (build ${{ github.run_number }})
+          body: |
+            نسخة جديدة من تطبيق غريفة مبنية تلقائيًا من آخر تعديل على main.
+            التغييرات: ${{ github.event.head_commit.message }}
+          files: build/ghureifa-*.apk
+          make_latest: true

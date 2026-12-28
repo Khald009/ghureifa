@@ -1,0 +1,61 @@
+/* ============ غريفة — design tokens ============ */
+:root{
+  --paper:#F4F1EA;
+  --paper-2:#EDE9E0;
+  --surface:#FFFFFF;
+  --surface-2:#FBFAF7;
+  --ink:#15171B;
+  --ink-2:#3D4046;
+  --muted:#77746C;
+  --line:#E2DCD1;
+  --line-strong:#D3CCBE;
+  --brick:#B8452F;
+  --brick-ink:#8E3322;
+  --shadow-1:0 1px 2px rgba(21,23,27,.05), 0 6px 18px -12px rgba(21,23,27,.35);
+  --shadow-2:0 2px 6px rgba(21,23,27,.06), 0 24px 48px -24px rgba(21,23,27,.45);
+  --r-xs:8px; --r-sm:12px; --r-md:16px; --r-lg:22px; --r-xl:28px;
+  --pad:20px;
+  --font-ar:'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-lat:'Inter', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --dur:.42s;
+}
+[data-theme="dark"]{
+  --paper:#111214;
+  --paper-2:#17181B;
+  --surface:#1A1C20;
+  --surface-2:#202227;
+  --ink:#F3F1EC;
+  --ink-2:#CFCBC2;
+  --muted:#93908A;
+  --line:#2A2C31;
+  --line-strong:#36383E;
+  --brick:#E0644A;
+  --brick-ink:#F09B86;
+  --shadow-1:0 1px 2px rgba(0,0,0,.4), 0 8px 20px -14px rgba(0,0,0,.8);
+  --shadow-2:0 4px 10px rgba(0,0,0,.35), 0 30px 60px -30px rgba(0,0,0,.9);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-ar);
+  font-size:15px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior-y:none;
+  transition:background .3s var(--ease), color .3s var(--ease);
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+  background-image:radial-gradient(circle at 18% 0%, rgba(184,69,47,.07), transparent 42%), radial-gradient(circle at 100% 12%, rgba(60,90,120,.06), transparent 40%);
+}
+[data-theme="dark"] body::before{opacity:.9;background-image:radial-gradient(circle at 18% 0%, rgba(224,100,74,.12), transparent 42%), radial-gradient(circle at 100% 12%, rgba(80,120,170,.1), transparent 40%)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::selection{background:rgba(184,69,47,.18)}
+.lat{font-family:var(--font-lat)}
+.num{font-family:var(--font-lat);font-variant-numeric:tabular-nums;letter-spacing:-.01em}

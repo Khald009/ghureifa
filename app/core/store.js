@@ -1,0 +1,109 @@
+/* Data layer.
+   - bundled snapshot (window.GHREEFA, generated from data/*.json at build time) = works offline from first launch
+   - remote snapshot from the repo (app.json: dataBase) = updates without a new APK
+   - localStorage cache = last good remote copy
+*/
+window.Store = (function(){
+  const LS = { theme:'ghureifa.theme', recents:'ghureifa.recents', cache:'ghureifa.cache.v1', synced:'ghureifa.syncedAt' };
+  const BUNDLED = window.GHREEFA || {app:{name:'غريفة'}, rooms:[], channels:[], news:[]};
+  let data = null;
+  let syncing = false;
+  const listeners = [];
+
+  function applyCache(){
+    try{
+      const c = JSON.parse(localStorage.getItem(LS.cache) || 'null');
+      if(c && c.channels && c.channels.length) return c;
+    }catch(e){}
+    return null;
+  }
+  function base(){
+    return (BUNDLED.app && BUNDLED.app.dataBase) || '';
+  }
+  async function load(){
+    const cached = applyCache();
+    data = cached ? Object.assign({}, BUNDLED, cached) : BUNDLED;
+    return data;
+  }
+  function get(){ return data || BUNDLED; }
+  function rooms(){ return (get().rooms||[]).slice().sort((a,b)=>(a.order||99)-(b.order||99)); }
+  function room(id){ return (get().rooms||[]).find(r=>r.id===id); }
+  function channels(){ return get().channels||[]; }
+  function channel(id){ return channels().find(c=>c.id===id); }
+  function byRoom(roomId){ return channels().filter(c=>(c.rooms||[]).includes(roomId)); }
+  function news(){ return (get().news||[]).slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))); }
+  function syncedAt(){ return localStorage.getItem(LS.synced) || ''; }
+
+  function onChange(fn){ listeners.push(fn); }
+  function emit(){ listeners.forEach(fn=>{ try{ fn(); }catch(e){} }); }
+
+  async function fetchJson(name){
+    const url = base().replace(/\/$/,'') + '/' + name;
+    const res = await fetch(url + '?t=' + Date.now(), {cache:'no-store'});
+    if(!res.ok) throw new Error(name + ' ' + res.status);
+    return res.json();
+  }
+
+  /* Pull the latest data files. Returns {updated:bool, offline:bool, error?} */
+  async function sync(opts){
+    opts = opts || {};
+    if(syncing) return {updated:false, busy:true};
+    if(!base()) return {updated:false, error:'no dataBase'};
+    syncing = true;
+    try{
+      const [rooms, channels, news] = await Promise.all([
+        fetchJson('rooms.json'), fetchJson('channels.json'), fetchJson('news.json').catch(()=>null)
+      ]);
+      const next = {rooms, channels, news: news || []};
+      const prev = get();
+      const changed = JSON.stringify(prev.channels||[]) !== JSON.stringify(channels) ||
+                      JSON.stringify(prev.rooms||[]) !== JSON.stringify(rooms) ||
+                      JSON.stringify(prev.news||[]) !== JSON.stringify(next.news);
+      if(changed || opts.force){
+        data = Object.assign({}, prev, next);
+        localStorage.setItem(LS.cache, JSON.stringify(next));
+        emit();
+      }
+      localStorage.setItem(LS.synced, new Date().toISOString());
+      return {updated: changed};
+    }catch(e){
+      return {updated:false, offline:true, error:String(e && e.message || e)};
+    }finally{
+      syncing = false;
+    }
+  }
+
+
+  async function checkUpdate(){
+    const res = await fetch('https://api.github.com/repos/Khald009/ghureifa/releases/latest',
+      {headers:{'Accept':'application/vnd.github+json'}, cache:'no-store'});
+    if(!res.ok) throw new Error('http ' + res.status);
+    const j = await res.json();
+    const tag = j.tag_name || '';
+    const m = tag.match(/v?(\d+\.\d+\.\d+)/);
+    const apk = (j.assets || []).filter(function(a){ return /\.apk$/.test(a.name || ''); })[0];
+    return {version: m ? m[1] : '', url: apk ? apk.browser_download_url : '', notes: j.body || '', tag: tag};
+  }
+  function cmpVer(a, b){
+    const pa = String(a||'0').split('.').map(Number), pb = String(b||'0').split('.').map(Number);
+    for(let i=0;i<3;i++){ if((pa[i]||0) > (pb[i]||0)) return 1; if((pa[i]||0) < (pb[i]||0)) return -1; }
+    return 0;
+  }
+
+  function theme(){ return localStorage.getItem(LS.theme) || 'auto'; }
+  function setTheme(t){ localStorage.setItem(LS.theme, t); applyTheme(); }
+  function applyTheme(){
+    const t = theme();
+    const dark = t==='dark' || (t==='auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute('content', dark ? '#111214' : '#F4F1EA');
+  }
+  function recents(){ try{ return JSON.parse(localStorage.getItem(LS.recents)||'[]'); }catch(e){ return []; } }
+  function pushRecent(id){
+    const r = recents().filter(x=>x!==id); r.unshift(id);
+    localStorage.setItem(LS.recents, JSON.stringify(r.slice(0,6)));
+  }
+  return {load, get, rooms, room, channels, channel, byRoom, news, sync, syncedAt, onChange, checkUpdate, cmpVer,
+          theme, setTheme, applyTheme, recents, pushRecent, base};
+})();
