@@ -78,7 +78,7 @@
       <div class="exam-prog"><i id="exam-bar" style="width:0%"></i></div>
       <div class="exam-stage" id="exam-stage">
         <img id="exam-img" class="exam-img" src="" alt="">
-        <span class="exam-counter"><b id="exam-i" class="num">1</b> / <span id="exam-n" class="num">${st.n}</span></span>
+        <span class="exam-counter">صورة <b id="exam-i" class="num">1</b> من <span id="exam-n" class="num">${st.n}</span></span>
       </div>
       ${mode==='memo'
         ? `<div class="exam-reveal"><button class="btn btn--ghost btn--block" id="exam-reveal">${Icons.info}<span>إظهار الشرح</span></button></div>
