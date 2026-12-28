@@ -74,16 +74,62 @@ window.Store = (function(){
   }
 
 
-  async function checkUpdate(){
-    const res = await fetch('https://api.github.com/repos/Khald009/ghureifa/releases/latest',
-      {headers:{'Accept':'application/vnd.github+json'}, cache:'no-store'});
+  const REL_API = 'https://api.github.com/repos/Khald009/ghureifa/releases/latest';
+  const LS_UPD = 'ghureifa.upd';
+
+  function verCode(v){
+    const p = String(v||'0').split('.').map(function(n){ return parseInt(n,10)||0; });
+    return (p[0]||0)*10000 + (p[1]||0)*100 + (p[2]||0);
+  }
+  function localCode(){
+    try{
+      if(window.AndroidBridge && AndroidBridge.versionCode){
+        const c = AndroidBridge.versionCode();
+        if(c) return c;
+      }
+    }catch(e){}
+    return verCode((get().app||{}).version);
+  }
+  async function checkUpdate(force){
+    if(!force){
+      try{
+        const c = JSON.parse(localStorage.getItem(LS_UPD)||'null');
+        if(c && c.info && Date.now() - c.at < 3600000) return c.info;
+      }catch(e){}
+    }
+    const res = await fetch(REL_API, {headers:{'Accept':'application/vnd.github+json'}, cache:'no-store'});
     if(!res.ok) throw new Error('http ' + res.status);
     const j = await res.json();
     const tag = j.tag_name || '';
     const m = tag.match(/v?(\d+\.\d+\.\d+)/);
-    const apk = (j.assets || []).filter(function(a){ return /\.apk$/.test(a.name || ''); })[0];
-    return {version: m ? m[1] : '', url: apk ? apk.browser_download_url : '', notes: j.body || '', tag: tag};
+    const ver = m ? m[1] : '';
+    const apk = (j.assets || []).filter(function(a){ return /\.apk$/i.test(a.name||''); })[0];
+    const info = {
+      version: ver, code: verCode(ver),
+      url: apk ? apk.browser_download_url : '',
+      size: apk ? apk.size : 0,
+      tag: tag, notes: j.body || '', checkedAt: Date.now(),
+      available: verCode(ver) > localCode()
+    };
+    try{ localStorage.setItem(LS_UPD, JSON.stringify({at:Date.now(), info:info})); }catch(e){}
+    return info;
   }
+  function startUpdate(url){
+    try{
+      if(window.AndroidBridge && AndroidBridge.update){
+        if(AndroidBridge.canInstall && !AndroidBridge.canInstall()){
+          AndroidBridge.openInstallSettings();
+          if(window.__updStage) window.__updStage('note','اسمح للتطبيق إنه يثبّت تطبيقات، وبعدها دوس تحديث تاني.');
+          return 'android';
+        }
+        AndroidBridge.update(url, '');
+        return 'android';
+      }
+    }catch(e){}
+    try{ window.open(url, '_blank'); }catch(e){}
+    return 'browser';
+  }
+
   function cmpVer(a, b){
     const pa = String(a||'0').split('.').map(Number), pb = String(b||'0').split('.').map(Number);
     for(let i=0;i<3;i++){ if((pa[i]||0) > (pb[i]||0)) return 1; if((pa[i]||0) < (pb[i]||0)) return -1; }
@@ -104,6 +150,6 @@ window.Store = (function(){
     const r = recents().filter(x=>x!==id); r.unshift(id);
     localStorage.setItem(LS.recents, JSON.stringify(r.slice(0,6)));
   }
-  return {load, get, rooms, room, channels, channel, byRoom, news, sync, syncedAt, onChange, checkUpdate, cmpVer,
+  return {load, get, rooms, room, channels, channel, byRoom, news, sync, syncedAt, onChange, checkUpdate, startUpdate, verCode, localCode, cmpVer,
           theme, setTheme, applyTheme, recents, pushRecent, base};
 })();

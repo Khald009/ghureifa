@@ -79,13 +79,10 @@
     const box = root.querySelector('#upd');
     if(!box) return;
     const app = Store.get().app || {};
-    Store.checkUpdate().then(function(r){
-      if(!r || !r.version) return;
-      if(Store.cmpVer(r.version, app.version) <= 0) return;
-      box.innerHTML = '<div class="upd-card"><div class="upd-card__text"><b>فيه نسخة جديدة من التطبيق: ' + esc(r.version) +
-        '</b><span>عندك ' + esc(app.version) + '. نزّل النسخة الجديدة عشان تشوف آخر المحتوى والميزات.</span></div>' +
-        '<button class="btn btn--primary" ' + (r.url ? 'data-open="' + esc(r.url) + '"' : 'disabled') +
-        ' style="height:42px;padding:0 16px;font-size:13px">نزّل التحديث</button></div>';
+    Store.checkUpdate().then(function(info){
+      if(!info || !info.available) return;
+      box.innerHTML = Upd.card(info, {current: app.version});
+      Upd.mount(box);
     }).catch(function(){});
   }
 

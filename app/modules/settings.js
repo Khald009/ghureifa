@@ -30,6 +30,7 @@
         <span class="chip chip--line"><span class="num">${Store.channels().length}</span> قناة</span>
         <span class="chip chip--line"><span class="num">${Store.rooms().length}</span> غرفة</span>
       </div>
+      <div id="upd-set" style="margin-top:14px"></div>
       <div class="footnote">كل البيانات محفوظة داخل التطبيق ويعمل بدون إنترنت.</div>
     `;
   }
@@ -42,6 +43,19 @@
     catch(e){ return t.slice(0,16).replace('T',' '); }
   }
   function mountSettings(root){
+    const up = root.querySelector('#upd-set');
+    if(up){
+      Store.checkUpdate().then(function(info){
+        if(!info) return;
+        const app = Store.get().app || {};
+        if(info.available){
+          up.innerHTML = Upd.card(info, {current: app.version});
+          Upd.mount(up);
+        } else {
+          up.innerHTML = '<div class="sync-box__row"><span>آخر نسخة</span><b>v' + esc(info.version || app.version) + ' — عندك الأحدث</b></div>';
+        }
+      }).catch(function(){});
+    }
     const btn = root.querySelector('#sync-btn');
     const note = root.querySelector('#sync-note');
     const when = root.querySelector('#sync-when');
