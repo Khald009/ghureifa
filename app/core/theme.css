@@ -51,8 +51,11 @@ body{
   font-size:15px;
   line-height:1.65;
   -webkit-font-smoothing:antialiased;
-  overscroll-behavior-y:none;
   transition:background .3s var(--ease), color .3s var(--ease);
+  height:auto;min-height:100%;
+  overflow-y:visible;overflow-x:clip;
+  touch-action:pan-y;
+  -webkit-overflow-scrolling:touch;
 }
 body::before{
   content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;

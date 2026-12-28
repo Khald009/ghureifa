@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<link rel="stylesheet" href="core/theme.css">
+<link rel="stylesheet" href="core/app.css">
+</head>
+<body>
+<div id="app"><div class="shell"><main id="view"><div style="height:3000px;background:#eee">tall</div></main></div></div>
+<pre id="out">pending</pre>
+<script>
+window.addEventListener('load', function(){
+  var h=document.documentElement,b=document.body;
+  window.scrollTo(0,900);
+  var o={
+    innerH: window.innerHeight,
+    htmlScrollH: h.scrollHeight, bodyScrollH: b.scrollHeight,
+    htmlOverflowY: getComputedStyle(h).overflowY,
+    bodyOverflowY: getComputedStyle(b).overflowY,
+    htmlOverflowX: getComputedStyle(h).overflowX,
+    bodyOverflowX: getComputedStyle(b).overflowX,
+    htmlHeight: getComputedStyle(h).height,
+    bodyHeight: getComputedStyle(b).height,
+    scrollY: window.scrollY,
+    docScrollTop: h.scrollTop,
+    bodyScrollTop: b.scrollTop
+  };
+  document.getElementById('out').textContent = 'RESULT ' + JSON.stringify(o);
+});
+</script>
+</body></html>

@@ -143,15 +143,36 @@ window.App = (function(){
     });
   }
 
+
+  function fixScroll(){
+    try{
+      const h=document.documentElement, b=document.body;
+      const cs=getComputedStyle(h);
+      if(cs.overflowY==='hidden'||cs.overflowY==='clip'){ h.style.overflowY='auto'; }
+      const bs=getComputedStyle(b);
+      if(bs.overflowY==='hidden'||bs.overflowY==='clip'){ b.style.overflowY='visible'; }
+      h.style.height='auto'; b.style.height='auto';
+      if(!h.style.minHeight) h.style.minHeight='100%';
+    }catch(e){}
+  }
+  window.__scrollInfo = function(){
+    const h=document.documentElement, b=document.body;
+    return {innerH: window.innerHeight, docH: h.scrollHeight, viewH: h.clientHeight,
+            scrollY: Math.round(window.scrollY), htmlOverflowY: getComputedStyle(h).overflowY,
+            bodyOverflowY: getComputedStyle(b).overflowY, ua: (navigator.userAgent||'').slice(0,120)};
+  };
+
   async function start(){
     Store.applyTheme();
+    fixScroll();
     await Store.load();
     bind();
     if(!location.hash) location.replace('#/');
     await render();
+    fixScroll();
     initPull();
     Store.onChange(function(){ render(); });
     Store.sync().then(function(r){ if(r.updated) render(); });
   }
-  return {registerSection, sections, navigate, back, render, start, openExternal, path, refresh, toast};
+  return {registerSection, sections, navigate, back, render, start, openExternal, path, refresh, toast, fixScroll};
 })();

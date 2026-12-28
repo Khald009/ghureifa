@@ -45,10 +45,18 @@ public class MainActivity extends Activity {
         s.setAllowFileAccessFromFileURLs(true);
         s.setDatabaseEnabled(true);
         s.setTextZoom(100);
+        s.setUseWideViewPort(true);
+        s.setLoadWithOverviewMode(false);
         s.setSupportZoom(false);
+        s.setDisplayZoomControls(false);
         s.setBuiltInZoomControls(false);
         s.setMediaPlaybackRequiresUserGesture(true);
         web.setBackgroundColor(Color.parseColor("#F4F1EA"));
+        web.setVerticalScrollBarEnabled(true);
+        web.setHorizontalScrollBarEnabled(false);
+        web.setOverScrollMode(View.OVER_SCROLL_ALWAYS);
+        web.setFocusable(true);
+        web.requestFocus();
         web.setWebViewClient(new WebViewClient());
         web.setWebChromeClient(new WebChromeClient());
         web.addJavascriptInterface(new Bridge(), "AndroidBridge");

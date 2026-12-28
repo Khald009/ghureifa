@@ -40,6 +40,9 @@
         <p class="sync-box__note" data-upd-note>دوس «تحديث» عشان يفحص ويقولك فيه نسخة جديدة ولا انت على آخر نسخة.</p>
       </div>
       <div id="upd-set" style="margin-top:14px"></div>
+      <details style="margin-top:12px"><summary class="linkish" style="cursor:pointer;list-style:none;font-size:12px;color:var(--muted)">تشخيص العرض</summary>
+        <p class="sync-box__note" id="diag-line" style="direction:ltr;text-align:left;font-family:var(--font-lat)"></p>
+      </details>
       <div class="footnote">كل البيانات محفوظة داخل التطبيق ويعمل بدون إنترنت.</div>
     `;
   }
@@ -52,6 +55,11 @@
     catch(e){ return t.slice(0,16).replace('T',' '); }
   }
   function mountSettings(root){
+    const dl = root.querySelector('#diag-line');
+    if(dl && window.__scrollInfo){
+      const d = window.__scrollInfo();
+      dl.textContent = 'h=' + d.innerH + ' doc=' + d.docH + ' y=' + d.scrollY + ' ovY=' + d.htmlOverflowY + '/' + d.bodyOverflowY + ' · ' + d.ua;
+    }
     const ub = root.querySelector('#upd-btn');
     if(ub) ub.addEventListener('click', function(){ Upd.check(); });
     const latest = root.querySelector('#upd-latest');
