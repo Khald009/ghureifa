@@ -155,7 +155,7 @@
   }
 
   App.registerSection({
-    id:'channels', title:'الغرف', tabTitle:'الغرف', icon:'rooms', hue:'#B8452F', order:10, tab:true, tabPath:'/rooms', tabAlias:['org'],
+    id:'channels', title:'الغرف', tabTitle:'الغرف', icon:'rooms', hue:'#0C5C73', order:10, tab:true, tabPath:'/rooms', tabAlias:['org'],
     routes:[
       {path:'/rooms', render: renderRooms},
       {path:'/rooms/:id', render: renderRoom, mount: mountRoom},

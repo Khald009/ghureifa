@@ -23,7 +23,7 @@
     `;
   }
   App.registerSection({
-    id:'news', title:'أخبار', tabTitle:'أخبار', icon:'sparkle', hue:'#3F6B5E', order:20, tab:true, tabPath:'/news',
+    id:'news', title:'أخبار', tabTitle:'أخبار', icon:'news', hue:'#0599B5', order:20, tab:true, tabPath:'/news',
     homeCard:{title:'أخبار وتحديثات', meta:'بيتحدث من الريبو', path:'/news'},
     routes:[{path:'/news', render: renderNews}]
   });

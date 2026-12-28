@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#023850"/><stop offset="1" stop-color="#0A6C86"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFC94A"/><stop offset="1" stop-color="#E89A0C"/>
+    </linearGradient>
+    <linearGradient id="ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF9F0"/><stop offset="1" stop-color="#FFE9CE"/>
+    </linearGradient>
+    <clipPath id="sq"><rect width="512" height="512" rx="112"/></clipPath>
+  </defs>
+  <g clip-path="url(#sq)">
+    <rect width="512" height="512" fill="url(#bg)"/>
+    <circle cx="256" cy="250" r="210" fill="#0C5C73" opacity=".45"/>
+    <path d="M130 384V244a126 126 0 0 1 252 0v140" fill="none" stroke="url(#ivory)" stroke-width="36" stroke-linecap="round"/>
+    <path d="M180 384V258a76 76 0 0 1 152 0v126z" fill="url(#gold)"/>
+    <rect x="216" y="268" width="34" height="34" rx="8" fill="#FFF4EA"/>
+    <rect x="262" y="268" width="34" height="34" rx="8" fill="#FFF4EA"/>
+    <rect x="216" y="314" width="34" height="34" rx="8" fill="#FFF4EA"/>
+    <rect x="262" y="314" width="34" height="34" rx="8" fill="#FFF4EA"/>
+    <path d="M-8 398c86-30 160 24 262 16 96-8 150-38 266-10v116H-8z" fill="url(#gold)"/>
+  </g>
+</svg>

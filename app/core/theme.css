@@ -1,18 +1,22 @@
 /* ============ رِواق — design tokens ============ */
 :root{
-  --paper:#F4F1EA;
-  --paper-2:#EDE9E0;
+  --paper:#F9E9D9;
+  --paper-2:#F3DFC9;
   --surface:#FFFFFF;
-  --surface-2:#FBFAF7;
-  --ink:#15171B;
-  --ink-2:#3D4046;
-  --muted:#77746C;
-  --line:#E2DCD1;
-  --line-strong:#D3CCBE;
-  --brick:#B8452F;
-  --brick-ink:#8E3322;
-  --shadow-1:0 1px 2px rgba(21,23,27,.05), 0 6px 18px -12px rgba(21,23,27,.35);
-  --shadow-2:0 2px 6px rgba(21,23,27,.06), 0 24px 48px -24px rgba(21,23,27,.45);
+  --surface-2:#FFF6EC;
+  --ink:#023850;
+  --ink-2:#0C5C73;
+  --muted:#5F7C8A;
+  --line:#E9D7C2;
+  --line-strong:#DCC4A9;
+  --brick:#0C5C73;
+  --brick-ink:#023850;
+  --gold:#FDB223;
+  --teal:#0599B5;
+  --petrol:#023850;
+  --ivory:#FFF4EA;
+  --shadow-1:0 1px 2px rgba(2,56,80,.06), 0 6px 18px -12px rgba(2,56,80,.30);
+  --shadow-2:0 2px 6px rgba(2,56,80,.07), 0 24px 48px -24px rgba(2,56,80,.40);
   --r-xs:8px; --r-sm:12px; --r-md:16px; --r-lg:22px; --r-xl:28px;
   --pad:20px;
   --font-ar:'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -21,19 +25,21 @@
   --dur:.42s;
 }
 [data-theme="dark"]{
-  --paper:#111214;
-  --paper-2:#17181B;
-  --surface:#1A1C20;
-  --surface-2:#202227;
-  --ink:#F3F1EC;
-  --ink-2:#CFCBC2;
-  --muted:#93908A;
-  --line:#2A2C31;
-  --line-strong:#36383E;
-  --brick:#E0644A;
-  --brick-ink:#F09B86;
-  --shadow-1:0 1px 2px rgba(0,0,0,.4), 0 8px 20px -14px rgba(0,0,0,.8);
-  --shadow-2:0 4px 10px rgba(0,0,0,.35), 0 30px 60px -30px rgba(0,0,0,.9);
+  --paper:#023850;
+  --paper-2:#032F45;
+  --surface:#05405A;
+  --surface-2:#064C68;
+  --ink:#FFF4EA;
+  --ink-2:#DCE9EE;
+  --muted:#9DBBC7;
+  --line:#0C5C73;
+  --line-strong:#12718C;
+  --brick:#FDB223;
+  --brick-ink:#FFD98A;
+  --gold:#FDB223;
+  --teal:#2BB6CE;
+  --shadow-1:0 1px 2px rgba(0,0,0,.35), 0 8px 20px -14px rgba(0,0,0,.7);
+  --shadow-2:0 4px 10px rgba(0,0,0,.3), 0 30px 60px -30px rgba(0,0,0,.8);
 }
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -50,12 +56,12 @@ body{
 }
 body::before{
   content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
-  background-image:radial-gradient(circle at 18% 0%, rgba(184,69,47,.07), transparent 42%), radial-gradient(circle at 100% 12%, rgba(60,90,120,.06), transparent 40%);
+  background-image:radial-gradient(circle at 18% 0%, rgba(5,153,181,.09), transparent 42%), radial-gradient(circle at 100% 12%, rgba(253,178,35,.12), transparent 40%);
 }
-[data-theme="dark"] body::before{opacity:.9;background-image:radial-gradient(circle at 18% 0%, rgba(224,100,74,.12), transparent 42%), radial-gradient(circle at 100% 12%, rgba(80,120,170,.1), transparent 40%)}
+[data-theme="dark"] body::before{opacity:.9;background-image:radial-gradient(circle at 18% 0%, rgba(253,178,35,.13), transparent 42%), radial-gradient(circle at 100% 12%, rgba(43,182,206,.12), transparent 40%)}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-::selection{background:rgba(184,69,47,.18)}
+::selection{background:rgba(5,153,181,.22)}
 .lat{font-family:var(--font-lat)}
 .num{font-family:var(--font-lat);font-variant-numeric:tabular-nums;letter-spacing:-.01em}

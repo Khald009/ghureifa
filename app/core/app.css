@@ -197,9 +197,9 @@ html,body{overflow-x:hidden}
 
 /* ---- org room: the front door ---- */
 .org-wrap{margin:4px 0 22px}
-.org-card{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:start;padding:18px;border-radius:24px;background:linear-gradient(140deg,#1B1A19,#2C2724);color:#fff;overflow:hidden;box-shadow:0 20px 36px -24px rgba(0,0,0,.7)}
+.org-card{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:start;padding:18px;border-radius:24px;background:linear-gradient(140deg,#023850,#0C5C73);color:#fff;overflow:hidden;box-shadow:0 20px 36px -24px rgba(0,0,0,.7)}
 .org-card:active{transform:scale(.994)}
-.org-card__wash{position:absolute;inset:0;background:radial-gradient(120% 100% at 100% 0%,rgba(255,0,0,.30),transparent 62%)}
+.org-card__wash{position:absolute;inset:0;background:radial-gradient(120% 100% at 100% 0%,rgba(253,178,35,.35),transparent 62%)}
 .org-card__icon{position:relative;flex:0 0 auto;width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 20px -12px rgba(0,0,0,.8)}
 .org-card__icon svg{width:31px;height:22.1px;display:block}
 .org-card__body{position:relative;display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
@@ -209,7 +209,7 @@ html,body{overflow-x:hidden}
 .org-card__arrow{position:relative;color:rgba(255,255,255,.65);display:flex}
 .org-card__arrow svg{width:18px;height:18px}
 
-.org-hero{position:relative;border-radius:24px;padding:22px;background:linear-gradient(155deg,#1B1A19,#332D29);color:#fff;overflow:hidden;margin-bottom:20px}
+.org-hero{position:relative;border-radius:24px;padding:22px;background:linear-gradient(155deg,#023850,#0B5A72);color:#fff;overflow:hidden;margin-bottom:20px}
 .org-hero__icon{position:relative;width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center;margin-bottom:14px;box-shadow:0 12px 24px -14px rgba(0,0,0,.85)}
 .org-hero__icon svg{width:33px;height:23.6px;display:block}
 .org-hero h1{position:relative;font-size:26px;margin:0 0 6px;letter-spacing:-.03em;font-weight:700}
