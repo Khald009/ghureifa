@@ -5,7 +5,7 @@
 */
 window.Store = (function(){
   const LS = { theme:'ghureifa.theme', recents:'ghureifa.recents', cache:'ghureifa.cache.v1', synced:'ghureifa.syncedAt' };
-  const BUNDLED = window.GHREEFA || {app:{name:'غريفة'}, rooms:[], channels:[], news:[]};
+  const BUNDLED = window.GHREEFA || {app:{name:'رِواق'}, rooms:[], channels:[], news:[]};
   let data = null;
   let syncing = false;
   const listeners = [];

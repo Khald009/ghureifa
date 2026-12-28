@@ -30,6 +30,15 @@
         <span class="chip chip--line"><span class="num">${Store.channels().length}</span> قناة</span>
         <span class="chip chip--line"><span class="num">${Store.rooms().length}</span> غرفة</span>
       </div>
+      <div class="divider"></div>
+      <div class="section-head"><h3>التحديث</h3></div>
+      <div class="sync-box">
+        <div class="sync-box__row"><span>النسخة الحالية</span><b>v<span class="num">${esc(app.version||'')}</span></b></div>
+        <div class="sync-box__row"><span>آخر نسخة على السيرفر</span><b id="upd-latest">بيتفحص…</b></div>
+        <button class="btn btn--primary btn--block" id="upd-btn" style="margin-top:12px">تحديث</button>
+        <div class="upd-bar" style="margin-top:10px"><i data-upd-bar></i></div>
+        <p class="sync-box__note" data-upd-note>دوس «تحديث» عشان يفحص ويقولك فيه نسخة جديدة ولا انت على آخر نسخة.</p>
+      </div>
       <div id="upd-set" style="margin-top:14px"></div>
       <div class="footnote">كل البيانات محفوظة داخل التطبيق ويعمل بدون إنترنت.</div>
     `;
@@ -43,18 +52,14 @@
     catch(e){ return t.slice(0,16).replace('T',' '); }
   }
   function mountSettings(root){
-    const up = root.querySelector('#upd-set');
-    if(up){
+    const ub = root.querySelector('#upd-btn');
+    if(ub) ub.addEventListener('click', function(){ Upd.check(); });
+    const latest = root.querySelector('#upd-latest');
+    if(latest){
       Store.checkUpdate().then(function(info){
-        if(!info) return;
         const app = Store.get().app || {};
-        if(info.available){
-          up.innerHTML = Upd.card(info, {current: app.version});
-          Upd.mount(up);
-        } else {
-          up.innerHTML = '<div class="sync-box__row"><span>آخر نسخة</span><b>v' + esc(info.version || app.version) + ' — عندك الأحدث</b></div>';
-        }
-      }).catch(function(){});
+        latest.textContent = info && info.version ? ('v' + info.version) : ('v' + (app.version||''));
+      }).catch(function(){ latest.textContent = 'مش متاح دلوقتي'; });
     }
     const btn = root.querySelector('#sync-btn');
     const note = root.querySelector('#sync-note');

@@ -1,4 +1,4 @@
-/* غريفة — app shell: section registry + hash router + chrome */
+/* رِواق — app shell: section registry + hash router + chrome */
 window.App = (function(){
   const sections = [];
   const routes = [];
@@ -73,7 +73,7 @@ window.App = (function(){
     if(deep){
       brand.innerHTML = '<button class="back-btn" data-back aria-label="رجوع">'+Icons.back+'<span>'+(sec? (sec.title) : 'رجوع')+'</span></button>';
     } else {
-      brand.innerHTML = '<span class="brand-mark">'+Icons.rooms+'</span><span class="wordmark">غريفة<span>'+(Store.get()&&Store.get().app? (Store.get().app.tagline||'') : '')+'</span></span>';
+      brand.innerHTML = '<span class="brand-mark">'+Icons.rooms+'</span><span class="wordmark">رِواق<span>'+(Store.get()&&Store.get().app? (Store.get().app.tagline||'') : '')+'</span></span>';
     }
     const tabs = document.getElementById('tabs');
     const items = sections.filter(s=>s.tab);

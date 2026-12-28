@@ -1,5 +1,5 @@
 #!/bin/bash
-# غريفة — builds ghureifa-<version>.apk from app/ (offline WebView bundle).
+# رِواق — builds ghureifa-<version>.apk from app/ (offline WebView bundle).
 # Works locally (uses /workspace/tc toolchain) and on GitHub Actions (uses ANDROID_HOME / JAVA_HOME).
 set -e
 ROOT="$(cd "$(dirname "$0")" && pwd)"
@@ -65,6 +65,6 @@ if [ -n "$KEYSTORE_BASE64" ]; then
 fi
 [ -f "$KS" ] || { echo "ERROR: keystore file not found: $KS" >&2; exit 1; }
 "$BT/apksigner" sign --ks "$KS" --ks-pass "pass:$KEYSTORE_PASSWORD" --key-pass "pass:$KEYSTORE_PASSWORD" \
-  --out "$OUT/ghureifa-$VER.apk" aligned.apk
-"$BT/apksigner" verify "$OUT/ghureifa-$VER.apk"
-ls -lh "$OUT/ghureifa-$VER.apk"
+  --out "$OUT/rewaaq-$VER.apk" aligned.apk
+"$BT/apksigner" verify "$OUT/rewaaq-$VER.apk"
+ls -lh "$OUT/rewaaq-$VER.apk"

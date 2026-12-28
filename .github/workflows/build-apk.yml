@@ -43,16 +43,16 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ghureifa-apk
-          path: build/ghureifa-*.apk
+          name: rewaaq-apk
+          path: build/rewaaq-*.apk
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.ver.outputs.version }}-${{ github.run_id }}
-          name: غريفة v${{ steps.ver.outputs.version }} (build ${{ github.run_number }})
+          name: رِواق v${{ steps.ver.outputs.version }} (build ${{ github.run_number }})
           body: |
-            نسخة جديدة من تطبيق غريفة مبنية تلقائيًا من آخر تعديل على main.
+            نسخة جديدة من تطبيق رِواق مبنية تلقائيًا من آخر تعديل على main.
             التغييرات: ${{ github.event.head_commit.message }}
-          files: build/ghureifa-*.apk
+          files: build/rewaaq-*.apk
           make_latest: true

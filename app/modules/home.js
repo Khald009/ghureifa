@@ -70,7 +70,7 @@
       </div>
       ${modules.length?`<div class="section-head"><h3>أقسام</h3></div><div class="room-grid stagger">${cards}</div>`:''}
       ${recents}
-      <div class="footnote">غريفة · الإصدار ${esc(app.version||'')}</div>
+      <div class="footnote">رِواق · الإصدار ${esc(app.version||'')}</div>
     `;
   }
 

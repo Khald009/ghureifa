@@ -17,7 +17,7 @@
     const last = Store.syncedAt();
     return `
       <h1 class="title">أخبار وتحديثات</h1>
-      <h2 class="subtitle">آخر التغييرات في غريفة. المحتوى ده بيتحدّث من الريبو من غير ما تحتاج تنزّل نسخة جديدة.</h2>
+      <h2 class="subtitle">آخر التغييرات في رِواق. المحتوى ده بيتحدّث من الريبو من غير ما تحتاج تنزّل نسخة جديدة.</h2>
       <div class="news-list stagger">${cards || `<div class="empty">${Icons.empty}<p>مفيش تحديثات لسه</p></div>`}</div>
       <div class="footnote">${last? 'آخر مزامنة: '+esc(fmtDate(last.slice(0,10))) : 'لسه ما اتعملتش مزامنة'}</div>
     `;
