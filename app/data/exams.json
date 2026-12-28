@@ -1,23 +1,53 @@
 {
- "version": 1,
+ "version": 2,
  "decks": [
   {
-   "id": "sample",
-   "title": "عيّنة تجريبية",
-   "subject": "مثال",
-   "note": "دي عيّنة بس عشان تشوف التصميم — أول ما تبعت صورك الحقيقية هتتبدّل.",
+   "id": "zoo205-l1",
+   "title": "Zoo 205 محاضرة ١",
+   "subject": "Cell Biology & Genetics",
+   "note": "من محاضرة ١ نفسها فقط.",
    "slides": [
     {
-     "id": "s1",
-     "img": "exams/sample-1.svg",
+     "id": "sci",
      "kind": "write",
-     "text": "الصورة دي من نوع «مع الكتابة»: بتظهر في صفحة المراجعة وتحتها الشرح ده. أي شرح تكتبه أو تبعته بيتحفظ هنا بالحرف."
+     "img": "",
+     "text": "روبرت هوك — Robert Hooke\nقطّع فلين نبات وشافه بالميكروسكوب، لقى تجاويف صغيرة سمّاها «خلايا» لأنها شبه خلية النحل. أول واحد استخدم كلمة cell، ولاحظ إن الخلايا محاطة بجدار: الجدار الخلوي.\nHooke cut cork and looked at it under the microscope. He found small hollow chambers and called them cells, because they look like bee cells. He was the first to use the word “cell”, and he saw a wall around them: the cell wall.\n\nشلايدن — Schleiden\nكل أنسجة النبات مكوّنة من خلايا، يعني الخلية هي الوحدة التركيبية للنبات.\nAll plant tissues are made of cells, so the cell is the structural unit of the plant.\n\nشفان — Schwann\nنفس الكلام في الحيوان، ووضع «نظرية الخلية»: الخلايا كائنات حية، والحيوان والنبات مجموعات منها.\nThe same for animals. He started the cell theory: cells are living, and animals and plants are groups of cells.\n\nليفنهوك — Leeuwenhoek\nفي كرات الدم الحمراء لسمك السالمون شاف تركيب دائري جوه الخلية وسمّاه «النواة».\nIn salmon red blood cells he saw a round structure inside the cell and called it the nucleus.\n\nروبرت براون — Robert Brown\nأكّد وجود النواة في الخلية، وبكده الخلية بقت: تجويف محاط بجدار وجواه نواة.\nHe confirmed that the cell has a nucleus. So the cell became: a cavity with a wall and a nucleus inside.\n\nدوجاردان — Dujardin\nفحص محتويات الخلية، ووصفها كمادة شفافة متجانسة مرنة لزجة مش بتدوب في الماء، وسمّاها «ساركويد».\nHe looked at the cell contents: clear, soft, jelly-like, and it does not dissolve in water. He called it sarcoid.\n\nبوركنيه — Purkinje\nاستخدم كلمة «بروتوبلازم» على محتويات الخلية الحيوانية.\nHe used the word protoplasm for the contents of an animal cell.\n\nهكسلي — Huxley\nسمّى البروتوبلازم «الأساس الطبيعي للحياة»، لأن كل وظائف الجسم نتيجة تغيّرات كيميائية وفيزيائية فيه.\nHe called protoplasm “the natural basis of life”, because all body functions come from chemical and physical changes in it.\n\nالخلاصة بعد شغل العلماء: البروتوبلازم مكوّن أساسي في خلية الحيوان والنبات، والجدار الخلوي في النبات بس.\nAfter all of them: protoplasm is the basic part of animal and plant cells, and the cell wall is only in plant cells."
     },
     {
-     "id": "s2",
-     "img": "exams/sample-2.svg",
+     "id": "struct",
      "kind": "memo",
-     "text": ""
+     "img": "exams/zoo205-l1-s17.jpg",
+     "text": "الخلية الحيوانية: كتلة بروتوبلازم محاطة بغشاء رقيق، وجواها نواة أو أكتر في مرحلة واحدة على الأقل من تكوينها. مكوّناتها التلاتة الرئيسية: البروتوبلازم، النواة (أو أكتر)، الغشاء الخلوي.\nAn animal cell is a mass of protoplasm surrounded by a thin membrane, with one or more nuclei in at least one stage of its formation. Three main parts: protoplasm, nucleus (or more), cell membrane."
+    },
+    {
+     "id": "nucleus",
+     "kind": "memo",
+     "img": "",
+     "text": "النواة أهم مكوّن في الخلية: فيها المادة الوراثية لكل الصفات، وهي المسؤولة عن تنظيم كل العمليات الحيوية في الخلية.\nالنواة أربع مكوّنات: الكروماتين، النوية، السائل النووي، والغشاء النووي اللي بيحيط بالنواة ويفصلها عن السيتوبلازم.\nThe nucleus is the most important part: it holds the genetic material of all traits, and it organizes all vital processes in the cell.\nFour parts: chromatin, nucleolus, nuclear fluid, and the nuclear membrane that surrounds the nucleus and separates it from the cytoplasm."
+    },
+    {
+     "id": "contents",
+     "kind": "memo",
+     "img": "",
+     "text": "محتويات الخلية نوعين:\n١) غير حية: (أ) غير عضوية زي الماء والأملاح المعدنية، (ب) عضوية زي البروتينات والسكريات والدهون.\n٢) حية: العضيات organelles — تراكيب بتنفّذ نشاط الخلية، زي الميتوكوندريا وجهاز جولجي والريبوسومات.\nTwo kinds of contents:\n1) Non-living: (a) inorganic like water and mineral salts, (b) organic like proteins, sugars and lipids.\n2) Living: organelles — structures that carry out the cell activity, like mitochondria, Golgi apparatus and ribosomes."
+    },
+    {
+     "id": "cmp1",
+     "kind": "memo",
+     "img": "exams/zoo205-l1-s7.jpg",
+     "text": "مقارنة أولى بين بدائيات وحقيقيات النواة: عدد الخلايا، النمو، الجدار الخلوي، الغشاء الخلوي، النواة، وتخزين المادة الوراثية.\nTable 1: number of cells, growth, cell wall, cell membrane, nucleus, and storing heredity information."
+    },
+    {
+     "id": "cmp2",
+     "kind": "memo",
+     "img": "exams/zoo205-l1-s8.jpg",
+     "text": "مقارنة تانية: الريبوسومات، شكل الـDNA، الميتوكوندريا، السيتوبلازم، العضيات، التكاثر، والأمثلة.\nTable 2: ribosomes, DNA arrangement, mitochondria, cytoplasm, organelles, reproduction, and examples."
+    },
+    {
+     "id": "cmp3",
+     "kind": "memo",
+     "img": "",
+     "text": "بدائيات النواة: خلية واحدة دايمًا، نمو أسرع، جدار خلوي غالبًا موجود، مفيش نواة (بدلها منطقة نووية)، ريبوسومات أصغر، DNA دائري، مفيش ميتوكوندريا ولا عضيات، تكاثر لا جنسي، أمثلة: البكتيريا والآركيا.\nحقيقيات النواة: خلية واحدة أو متعددة، نمو أبطأ نسبيًا، الجدار الخلوي ممكن يكون موجود، النواة موجودة، ريبوسومات أكبر، DNA خطي، ميتوكوندريا وعضيات موجودة، تكاثر لا جنسي وجنسي، أمثلة: الخلية النباتية والحيوانية.\nProkaryotes: always unicellular, faster growth, cell wall usually present, no nucleus (a nucleoid region instead), smaller ribosomes, circular DNA, no mitochondria or organelles, asexual reproduction. Examples: bacteria and archaea.\nEukaryotes: unicellular or multicellular, slower growth, cell wall may be present, nucleus present, larger ribosomes, linear DNA, mitochondria and organelles present, asexual and sexual reproduction. Examples: plant and animal cells."
     }
    ]
   }
