@@ -159,38 +159,166 @@
     {
      "id": "div1",
      "kind": "memo",
-     "group": "الانقسامات — أهم حاجة للمقالي",
+     "group": "الانقسامات",
      "text": "انقسام الخلية نوعين: ١) الميتوز (mitosis) ٢) الميوز (meiosis).\nالمحاضرة شرحت الميتوز بمراحله بالتفصيل، والميوز مذكورة كنوع تاني بس.\nCell division has two types: 1) mitosis 2) meiosis.\nThe lecture explains mitosis and its stages in detail, and names meiosis as the second type."
     },
     {
      "id": "div2",
      "kind": "memo",
-     "group": "الانقسامات — أهم حاجة للمقالي",
+     "group": "الانقسامات",
      "text": "الميتوز بيحصل في كل الخلايا الجسمية للكائن.\nعملية ديناميكية مستمرة: عدد الخلايا بيزيد، والحيوان بينمو ويكبر.\nعدد الكروموسومات الكلي بيفضل ثابت، والخلايا الناتجة شبه الخلية الأم.\nمراحل الميتوز كلها مع بعض بتسمى الطور الانقسامي (mitotic phase).\nMitosis happens in all somatic cells of the organism.\nIt is a continuous dynamic process: the number of cells increases and the animal grows.\nThe total number of chromosomes stays the same, and the new cells are like the parent cell.\nAll the stages of mitosis together are called the mitotic phase."
     },
     {
      "id": "div3",
      "kind": "memo",
-     "group": "الانقسامات — أهم حاجة للمقالي",
+     "group": "الانقسامات",
      "text": "الطور التمهيدي (Prophase):\nحجم النواة بيكبر لأنها بتمتص ماء وأملاح ومواد كيميائية من السيتوبلازم، فتركيز السائل النووي بيقل، وخيوط شبكة الكروماتين تتباعد عن بعض.\nالكروموسومات بتبدأ تقصر وتتخن، وكل كروموسوم بيبان مكوّن من كروماتيدتين متصلتين عند السنترومير.\nالسنتروسوم بينقسم لحبيبتين، واحدة تفضل والتانية تروح القطب التاني وتكوّن المغزل (spindle).\nفي آخر الطور الكروموسومات بتوصل لأقصر طول ليها، والنوية والغشاء النووي بيختفوا تدريجيًا والكروموسومات بتتفرش في السيتوبلازم.\nProphase:\nThe nucleus gets bigger by absorbing water, salts and chemicals from the cytoplasm, so the nuclear fluid becomes less concentrated and the chromatin threads separate.\nThe chromosomes shorten and thicken, and each one appears as two chromatids joined at the centromere.\nThe centrosome divides into two granules; one stays and the other moves to the opposite pole to form the spindle.\nAt the end the chromosomes reach their shortest length, and the nucleolus and nuclear membrane gradually disappear."
     },
     {
      "id": "div4",
      "kind": "memo",
-     "group": "الانقسامات — أهم حاجة للمقالي",
+     "group": "الانقسامات",
      "text": "الطور الاستوائي (Metaphase):\nالكروموسومات بتترتب على المستوى الاستوائي للخلية (الصفيحة الاستوائية / metaphase plate).\nفي الطور ده بنعرف العدد الحقيقي والشكل الحقيقي للكروموسومات.\nMetaphase:\nThe chromosomes line up at the equatorial plane of the cell (the metaphase plate).\nIn this phase the true number and the true shape of the chromosomes can be identified."
     },
     {
      "id": "div5",
      "kind": "memo",
-     "group": "الانقسامات — أهم حاجة للمقالي",
+     "group": "الانقسامات",
      "text": "الطور الانفصالي (Anaphase):\nالسنتروميرات بتنقسم، فالكروماتيدات بتفصل عن بعض.\nالمغزل بيبدأ ينقبض ناحية القطبين ويسحب معاه الكروماتيدات المنفصلة، واللي بتسمى بعد كده كروموسومات.\nكل قطب بياخد عدد متساوي من الكروموسومات، والعدد ده بيساوي عدد كروموسومات الخلية الأم.\nAnaphase:\nThe centromeres divide, so the chromatids separate from each other.\nThe spindle contracts toward the poles and pulls the separated chromatids, which are now called chromosomes.\nEach pole gets an equal number of chromosomes, equal to the number in the mother cell."
     },
     {
      "id": "div6",
      "kind": "memo",
-     "group": "الانقسامات — أهم حاجة للمقالي",
+     "group": "الانقسامات",
      "text": "الطور النهائي (Telophase):\nلما الكروموسومات توصل للقطبين، المغزل بيختفي، وبعدها بتظهر النواة والسائل النووي والغشاء النووي.\nفبتتكوّن نواة وعدد متساوي من الكروموسومات عند كل قطب.\nTelophase:\nWhen the chromosomes reach the two poles, the spindle disappears, then the nucleus, nuclear fluid and nuclear membrane appear.\nSo a nucleus with an equal number of chromosomes forms at each pole."
+    }
+   ]
+  },
+  {
+   "id": "zoo205-l4",
+   "title": "Zoo 205 محاضرة ٤",
+   "subject": "Cell Biology & Genetics",
+   "note": "من محاضرة ٤ نفسها فقط.",
+   "slides": [
+    {
+     "id": "cyto1",
+     "kind": "memo",
+     "group": "الانقسام السيتوبلازمي",
+     "text": "الانقسام السيتوبلازمي (cytokinesis) مش طور من أطوار الميتوز، لكنه عملية منفصلة لازمة لتمام انقسام الخلية.\nالسيتوبلازم بيبدأ ينقسم: الغشاء البلازمي بيقصر ويمتد تدريجيًا جوه السيتوبلازم بين النواتين المتكوّنتين، وفي الآخر بتتكوّن خليتين متشابهتين تمامًا، كل واحدة شبه الخلية الأم.\nCytokinesis is not a stage of mitosis, but a separate process needed to complete cell division.\nThe cytoplasm divides: the plasma membrane shortens and extends into the cytoplasm between the two new nuclei, and in the end two completely similar cells form, each like the mother cell."
+    },
+    {
+     "id": "cyto2",
+     "kind": "memo",
+     "group": "الانقسام السيتوبلازمي",
+     "text": "كل كروموسوم انقسم لككروموسومين منفصلين.\nوالاتنين متشابهين جدًا، لأن كل كروموسوم ليه مجموعة صفات وراثية معينة (جينات).\nوكل واحد من الكروموسومين الناتجين بيحمل نفس الجينات ونفس الصفات الوراثية.\nEach chromosome has divided into two separate chromosomes.\nThe two are very similar, because every chromosome carries a specific set of genes.\nEach of the two resulting chromosomes carries the same genes and the same genetic traits."
+    },
+    {
+     "id": "som1",
+     "kind": "memo",
+     "group": "قدرة الخلايا الجسمية على الانقسام",
+     "text": "الخلايا الجسمية بتختلف في قدرتها على الانقسام:\n١) خلايا بتنقسم باستمرار، زي خلايا الطبقة المالبيجية في الجلد.\n٢) خلايا الكبد بتوقف الانقسام لما النمو يكتمل، وبترجع تقدر تنقسم في ظروف معينة، زي استئصال جزء من الكبد.\n٣) خلايا ملهاش قدرة على الانقسام، زي الخلايا العصبية.\nSomatic cells differ in their ability to divide:\n1) Cells that divide continuously, like the Malpighian layer cells in the skin.\n2) Liver cells stop dividing when growth is complete, and regain the ability under certain conditions, like removing part of the liver.\n3) Cells that cannot divide, like nerve cells."
+    },
+    {
+     "id": "mei1",
+     "kind": "memo",
+     "group": "الانقسام الميوزي — أهم حاجة للمقالي",
+     "text": "الانقسام الميوزي بيحصل في الخلايا التناسلية في الحيوانات، وهدفه تكوين الأمشاج الذكرية والأنثوية، وكل مشيج فيه نصف عدد الكروموسومات اللي في الخلايا الجسمية (haploid).\nولما المشيج الذكري يتحد مع الأنثوي بيتكوّن الزيجوت، اللي فيه العدد الكامل من الكروموسومات (diploid).\nوبيتكوّن من انقسامين: الميوز الأول (Meiosis I) والميوز التاني (Meiosis II).\nMeiosis happens in the reproductive cells of animals to form male and female gametes, each with half the chromosome number of somatic cells (haploid).\nWhen the male gamete unites with the female one, the zygote forms with the full chromosome number (diploid).\nIt has two divisions: Meiosis I and Meiosis II."
+    },
+    {
+     "id": "mei2",
+     "kind": "memo",
+     "group": "الانقسام الميوزي — أهم حاجة للمقالي",
+     "text": "مراحل الميوز الأول: الطور التمهيدي الأول (Prophase I)، الاستوائي الأول (Metaphase I)، الانفصالي الأول (Anaphase I)، النهائي الأول (Telophase I).\nوالطور التمهيدي الأول أطول طور في الميوز، وفيه خمس أطوار فرعية: Leptotene وZygotene وPachytene وDiplotene وDiakinesis.\nMeiosis I stages: Prophase I, Metaphase I, Anaphase I, Telophase I.\nProphase I is the longest stage of meiosis, and it has five substages: leptotene, zygotene, pachytene, diplotene and diakinesis."
+    },
+    {
+     "id": "mei3",
+     "kind": "memo",
+     "group": "الانقسام الميوزي — أهم حاجة للمقالي",
+     "text": "Leptotene: النواة بتمتص كميات ماء وأملاح معدنية فحجمها بيكبر.\nوالكروموسومات بتبان خيوط طويلة رفيعة عليها حبيبات صغيرة شبه حبات العقد، وعشان كده اسمها Leptotene، وبتتصبغ بشدة.\nLeptotene: the nucleus absorbs water and mineral salts and gets bigger.\nThe chromosomes appear as long thin threads with small granules like necklace beads, which is why it is called leptotene, and they are highly dyeable."
+    },
+    {
+     "id": "mei4",
+     "kind": "memo",
+     "group": "الانقسام الميوزي — أهم حاجة للمقالي",
+     "text": "Zygotene: كل كروموسومين متماثلين (homologous) بيقربوا من بعض جدًا ويبدأوا يتزاوجوا.\nوالكروموسومات المتزاوجة تبدأ تقصر وتزيد في التخن تدريجيًا.\nZygotene: each two homologous chromosomes come very close and start to pair.\nThe paired chromosomes gradually shorten and become thicker."
+    },
+    {
+     "id": "mei5",
+     "kind": "memo",
+     "group": "الانقسام الميوزي — أهم حاجة للمقالي",
+     "text": "Pachytene: بعد ما التزاوج الطولي بين كل زوج كروموسومات متماثلة يكتمل، كل وحدة مكوّنة من كروموسومين متزاوجين بتسمى وحدة ثنائية (diploid unit).\nوعدد الوحدات الثنائية بيساوي نصف عدد الكروموسومات في الخلايا الجسمية.\nوكل وحدة ثنائية فيها سنتروميرين وكروموسومين متطابقين، وكل كروموسوم فيه كروماتيدتين، يعني الوحدة فيها أربع كروماتيدات.\nPachytene: after the lengthwise pairing of each pair of homologous chromosomes is complete, each unit of two paired chromosomes is called a diploid unit.\nThe number of diploid units equals half the chromosome number of somatic cells.\nEach diploid unit has two centromeres and two identical chromosomes, and each chromosome has two sister chromatids, so the unit has four chromatids."
+    },
+    {
+     "id": "mei6",
+     "kind": "memo",
+     "group": "الانقسام الميوزي — أهم حاجة للمقالي",
+     "text": "Diplotene: في وسط الطور ده بتحصل ظاهرة وراثية مهمة اسمها العبور (crossing over): تبادل أجزاء متساوية بين كروماتيدتين غير شقيقتين (داخلية) في الوحدة الثنائية، بكسر في كل واحدة في نفس المنطقة، وبعدها تبادل القطع الملتحمة.\nالنتيجة: تراكيب وراثية جديدة جنب التراكيب الأصلية، والعبور بيدي فرصة لوجود اختلافات وراثية.\nDiplotene: in the middle of this stage an important genetic event happens, crossing over: equal parts are exchanged between two non-sister chromatids in the diploid unit, each breaking at the same region, then the broken pieces are exchanged and heal.\nThe result: new genetic structures beside the original ones, and crossing over gives a chance for genetic differences."
+    },
+    {
+     "id": "mei7",
+     "kind": "memo",
+     "group": "الانقسام الميوزي — أهم حاجة للمقالي",
+     "text": "Diakinesis: التخن والقصر في وحدات الكروموسوم بيزيد.\nبعدها الكروموسومين المتماثلين يبدأوا يبعدوا عن بعض، وفجوة تدريجية بتحصل بينهم لحد ما ينفصلوا تمامًا وينتشروا في السائل النووي.\nوكل كروموسوم فيه كروماتيدتين: واحدة عبَرت (مختلطة) والتانية لأ (نقية).\nوفي آخر الطور النواة والغشاء النووي بيختفوا والمغزل بيتكوّن.\nDiakinesis: the chromosome units become shorter and thicker.\nThen the two homologous chromosomes move away from each other, with a gradual gap between them until they separate completely and spread in the nuclear fluid.\nEach chromosome has two chromatids: one crossed over (mixed) and one not (pure).\nAt the end the nucleus and nuclear membrane disappear and the spindle forms."
+    },
+    {
+     "id": "mei8",
+     "kind": "memo",
+     "group": "الانقسام الميوزي — أهم حاجة للمقالي",
+     "text": "Metaphase I: الوحدات الثنائية بتترتب ناحية المحور المركزي للخلية.\nوكل وحدة ثنائية فيها سنتروميرين مستقلين.\nMetaphase I: the diploid units line up toward the central axis of the cell.\nEach diploid unit has two independent centromeres."
+    },
+    {
+     "id": "mei9",
+     "kind": "memo",
+     "group": "الانقسام الميوزي — أهم حاجة للمقالي",
+     "text": "Anaphase I: المغزل ينقبض ناحية القطبين، فكل كروموسوم من الكروموسومين في الوحدة الثنائية بيبعد ناحية قطب.\nفكل قطب فيه نصف عدد الكروموسومات الأصلية، والكروموسومات الجديدة دي مش مطابقة في التركيب للكروموسومات الأصلية.\nAnaphase I: the spindle contracts toward the two poles, so each of the two chromosomes in the diploid unit moves to a pole.\nEach pole gets half the original chromosome number, and these new chromosomes do not match the original ones in structure."
+    },
+    {
+     "id": "mei10",
+     "kind": "memo",
+     "group": "الانقسام الميوزي — أهم حاجة للمقالي",
+     "text": "Telophase I: بعد ما كل مجموعة كروموسومات توصل لقطب، الكروموسومات بتزيد في الطول وتبقى رفيعة وتلتف حول بعضها، وبعدها تظهر النواة والغشاء النووي.\nفبتتكوّن نواتين، كل واحدة فيها عدد فردي من الكروموسومات.\nTelophase I: after each set of chromosomes reaches a pole, the chromosomes get longer, become thin and wrap around each other, then the nucleus and nuclear membrane appear.\nSo two nuclei form, each with a single (haploid) chromosome number."
+    },
+    {
+     "id": "mei11",
+     "kind": "memo",
+     "group": "الانقسام الميوزي — أهم حاجة للمقالي",
+     "text": "مراحل الميوز التاني: الطور التمهيدي التاني (Prophase II)، الاستوائي التاني (Metaphase II)، الانفصالي التاني (Anaphase II)، النهائي التاني (Telophase II).\nMeiosis II stages: Prophase II, Metaphase II, Anaphase II, Telophase II."
+    },
+    {
+     "id": "mei12",
+     "kind": "memo",
+     "group": "الانقسام الميوزي — أهم حاجة للمقالي",
+     "text": "Prophase II: حجم النواة بيكبر لامتصاصها ماء وأملاح ومواد كيميائية، فتركيز السائل النووي يقل والكروموسومات تتباعد.\nوكل كروموسوم بيبان مكوّن من كروماتيدتين متصلتين عند السنترومير، والنواة والغشاء النووي بيختفوا تدريجيًا.\nوالسنتروسوم ينقسم لحبيبتين مركزيتين ويروحوا للقطبين ويكوّنوا المغزل بينهم.\nProphase II: the nucleus gets bigger by absorbing water, salts and chemicals, so the nuclear fluid becomes less concentrated and the chromosomes separate.\nEach chromosome appears as two chromatids joined at the centromere, and the nucleus and nuclear membrane gradually disappear.\nThe centrosome divides into two granules that move to the poles and form the spindle between them."
+    },
+    {
+     "id": "mei13",
+     "kind": "memo",
+     "group": "الانقسام الميوزي — أهم حاجة للمقالي",
+     "text": "Metaphase II: الكروموسومات بتترتب على المستوى الاستوائي للخلية.\nMetaphase II: the chromosomes line up on the equatorial plane of the cell."
+    },
+    {
+     "id": "mei14",
+     "kind": "memo",
+     "group": "الانقسام الميوزي — أهم حاجة للمقالي",
+     "text": "Anaphase II: السنتروميرات بتنقسم، فالكروماتيدات بتفصل عن بعض، والمغزل ينقبض ناحية القطبين ويسحب الكروماتيدات المنفصلة (بقت كروموسومات).\nفكل قطب بياخد عدد متساوي، بس العدد ده نصف عدد الكروموسومات اللي دخلت الانقسام الميوزي الأول.\nAnaphase II: the centromeres divide, so the chromatids separate, and the spindle contracts toward the poles pulling the separated chromatids (now chromosomes).\nEach pole gets an equal number, but that number is half the chromosomes that entered the first meiotic division."
+    },
+    {
+     "id": "mei15",
+     "kind": "memo",
+     "group": "الانقسام الميوزي — أهم حاجة للمقالي",
+     "text": "Telophase II: لما الكروموسومات توصل للقطبين، المغزل يختفي، وبعدها تظهر النواة والسائل النووي والغشاء النووي، فتتكوّن أربع أنوية.\nوبعدها السيتوبلازم ينقسم حول الأربع أنوية، فتتكوّن أربع خلايا، كل واحدة فيها مجموعة فردية من الكروموسومات (1n).\nTelophase II: when the chromosomes reach the poles the spindle disappears, then the nucleus, nuclear fluid and nuclear membrane appear, so four nuclei form.\nThen the cytoplasm divides around the four nuclei, forming four cells, each with a haploid set of chromosomes (1n)."
+    },
+    {
+     "id": "mei16",
+     "kind": "memo",
+     "group": "الانقسام الميوزي — أهم حاجة للمقالي",
+     "text": "النتيجة: أربع خلايا أمشاج (بويضات أو حيوانات منوية)، كل واحدة فيها العدد الفردي (1n) من الكروموسومات.\nولما الحيوان المنوي يتحد بالبويضة وقت التلقيح بيتكوّن الزيجوت، اللي فيه العدد الزوجي (2n).\nThe result: four gamete cells (eggs or sperm), each with the haploid number (1n) of chromosomes.\nWhen the sperm unites with the egg during fertilization, the zygote forms with the diploid number (2n)."
+    },
+    {
+     "id": "mei17",
+     "kind": "memo",
+     "group": "الانقسام الميوزي — أهم حاجة للمقالي",
+     "text": "أهمية الانقسام الميوزي:\n١) منع مضاعفة عدد الكروموسومات وقت التلقيح.\n٢) عملية العبور، اللي بتدي فرصة لتبادل الجينات والصفات الوراثية بين الآباء والأبناء.\nWhy meiosis matters:\n1) It prevents doubling the chromosome number during fertilization.\n2) Crossing over gives a chance to exchange genes and genetic traits between parents and offspring."
     }
    ]
   }
