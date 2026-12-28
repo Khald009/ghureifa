@@ -77,7 +77,7 @@ public class MainActivity extends Activity {
     private void handleRedirect(Intent intent) {
         if (intent == null || intent.getData() == null) return;
         final String uri = intent.getData().toString();
-        if (!uri.startsWith("com.instinct.ghureifa:")) return;
+        if (!uri.startsWith("com.instinct.ghureifa:") && !uri.startsWith("com.googleusercontent.apps.")) return;
         new Thread(new Runnable() {
             public void run() {
                 String err = gapi.finish(uri);
@@ -213,6 +213,17 @@ public class MainActivity extends Activity {
                 return new org.json.JSONObject().put("connected", gapi.connected())
                         .put("clientId", GoogleApi.CLIENT_ID).toString();
             } catch (Exception e) { return "{\"connected\":false}"; }
+        }
+
+        @JavascriptInterface
+        public String googleRedirectKind() {
+            return "{\"kind\":\"" + gapi.redirectVariant() + "\"}";
+        }
+
+        @JavascriptInterface
+        public String googleSetRedirectKind(String v) {
+            gapi.setRedirectVariant(v);
+            return "{\"ok\":true,\"kind\":\"" + gapi.redirectVariant() + "\"}";
         }
 
         @JavascriptInterface

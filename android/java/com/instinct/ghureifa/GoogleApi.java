@@ -21,7 +21,11 @@ import java.security.SecureRandom;
 /** Google OAuth (PKCE, system browser) + YouTube subscriptions calls. */
 public class GoogleApi {
     static final String CLIENT_ID = "257772641475-qf9crau97l1ev89hbu1rp1tkvji3q5vn.apps.googleusercontent.com";
-    static final String REDIRECT = "com.instinct.ghureifa:/oauth2redirect";
+    /* Two legal custom-scheme forms for an Android client. Google only accepts
+       them when "Enable custom URI scheme" is ticked in the client's Advanced
+       Settings, so both are registered in the manifest and the choice is stored. */
+    static final String REDIRECT_PKG = "com.instinct.ghureifa:/oauth2redirect";
+    static final String REDIRECT_CID = "com.googleusercontent.apps.257772641475-qf9crau97l1ev89hbu1rp1tkvji3q5vn:/oauth2redirect";
     static final String SCOPE = "https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube";
 
     private final SharedPreferences prefs;
@@ -50,13 +54,29 @@ public class GoogleApi {
         }
     }
 
+    /** Which custom-scheme form to use: "pkg" (default) or "cid". */
+    String redirectVariant() {
+        String v = prefs.getString("redirectKind", "pkg");
+        return "cid".equals(v) ? "cid" : "pkg";
+    }
+
+    void setRedirectVariant(String v) {
+        prefs.edit().putString("redirectKind", "cid".equals(v) ? "cid" : "pkg").apply();
+    }
+
+    String redirectUri() {
+        return "cid".equals(redirectVariant()) ? REDIRECT_CID : REDIRECT_PKG;
+    }
+
     String authUrl() {
         String verifier = random(48);
         String state = random(12);
-        prefs.edit().putString("verifier", verifier).putString("state", state).apply();
+        String redirect = redirectUri();
+        prefs.edit().putString("verifier", verifier).putString("state", state)
+             .putString("redirect", redirect).apply();
         return "https://accounts.google.com/o/oauth2/v2/auth"
                 + "?client_id=" + enc(CLIENT_ID)
-                + "&redirect_uri=" + enc(REDIRECT)
+                + "&redirect_uri=" + enc(redirect)
                 + "&response_type=code"
                 + "&scope=" + enc(SCOPE)
                 + "&code_challenge=" + enc(challenge(verifier))
@@ -75,15 +95,27 @@ public class GoogleApi {
             Uri u = Uri.parse(redirectUri);
             String code = u.getQueryParameter("code");
             String state = u.getQueryParameter("state");
-            if (code == null) return "اتلغى تسجيل الدخول";
+            if (code == null) {
+                String gerr = u.getQueryParameter("error");
+                if (gerr != null) {
+                    String gd = u.getQueryParameter("error_description");
+                    return "جوجل رفض: " + gerr + (gd != null ? " — " + gd : "");
+                }
+                return "اتلغى تسجيل الدخول";
+            }
             if (state == null || !state.equals(prefs.getString("state", ""))) return "حصلت مشكلة في التحقق (state)";
             String body = "grant_type=authorization_code"
                     + "&code=" + enc(code)
                     + "&client_id=" + enc(CLIENT_ID)
-                    + "&redirect_uri=" + enc(REDIRECT)
+                    + "&redirect_uri=" + enc(prefs.getString("redirect", redirectUri()))
                     + "&code_verifier=" + enc(prefs.getString("verifier", ""));
             JSONObject j = postForm("https://oauth2.googleapis.com/token", body);
-            if (j == null || j.has("error")) return "مقدرناش نكمّل تسجيل الدخول";
+            if (j == null) return "مفيش اتصال بجوجل وقت تبادل الكود";
+            if (j.has("error")) {
+                String e = j.optString("error", "");
+                String d = j.optString("error_description", "");
+                return "جوجل رفض الكود: " + e + (d.length() > 0 ? " — " + d : "");
+            }
             saveTokens(j);
             return null;
         } catch (Exception e) {

@@ -40,6 +40,7 @@
         <button class="btn btn--ghost btn--block" id="ga-sync" style="margin-top:8px">مزامنة الاشتراكات</button>
         <button class="btn btn--ghost btn--block" id="ga-out" style="margin-top:8px">تسجيل خروج</button>
         <p class="sync-box__note" id="ga-note">لما تربط حسابك، القايمة بتعكس اشتراكاتك الحقيقية، وتقدر تلغي اشتراك من هنا.</p>
+        <button class="btn btn--ghost btn--block" id="ga-redir" style="margin-top:8px;font-size:12px;opacity:.8">صيغة الرجوع: الباكدج</button>
       </div>
       <div class="divider"></div>
       <div class="section-head"><h3>التحديث</h3></div>
@@ -95,6 +96,27 @@
         const app = Store.get().app || {};
         latest.textContent = info && info.version ? ('v' + info.version) : ('v' + (app.version||''));
       }).catch(function(){ latest.textContent = 'مش متاح دلوقتي'; });
+    }
+    const gr = root.querySelector('#ga-redir');
+    if(gr){
+      const has = window.AndroidBridge && AndroidBridge.googleRedirectKind;
+      if(!has){ gr.style.display = 'none'; }
+      else {
+        function paintRedir(){
+          let k = 'pkg';
+          try { k = JSON.parse(AndroidBridge.googleRedirectKind()).kind || 'pkg'; } catch(e){}
+          gr.textContent = 'صيغة الرجوع: ' + (k === 'cid' ? 'client id' : 'الباكدج');
+        }
+        paintRedir();
+        gr.addEventListener('click', function(){
+          let k = 'pkg';
+          try { k = JSON.parse(AndroidBridge.googleRedirectKind()).kind || 'pkg'; } catch(e){}
+          const next = k === 'pkg' ? 'cid' : 'pkg';
+          try { AndroidBridge.googleSetRedirectKind(next); } catch(e){}
+          paintRedir();
+          App.toast('اتغيرت لـ ' + (next === 'cid' ? 'client id' : 'الباكدج'));
+        });
+      }
     }
     const gc = root.querySelector('#ga-connect');
     if(gc) gc.addEventListener('click', function(){ if(!GA.signIn()) App.toast('الربط مش متاح'); });

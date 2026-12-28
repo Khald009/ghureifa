@@ -19,7 +19,13 @@
         <action android:name="android.intent.action.VIEW"/>
         <category android:name="android.intent.category.DEFAULT"/>
         <category android:name="android.intent.category.BROWSABLE"/>
-        <data android:scheme="com.instinct.ghureifa" android:host="oauth2redirect"/>
+        <data android:scheme="com.instinct.ghureifa" android:path="/oauth2redirect"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <data android:scheme="com.googleusercontent.apps.257772641475-qf9crau97l1ev89hbu1rp1tkvji3q5vn" android:path="/oauth2redirect"/>
       </intent-filter>
     </activity>
     <receiver android:name=".InstallReceiver" android:exported="false"/>
