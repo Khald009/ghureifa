@@ -16,6 +16,7 @@ window.Icons = (function(){
     moon: s('<path d="M20 14.6A8.4 8.4 0 0 1 9.4 4a8.4 8.4 0 1 0 10.6 10.6Z"/>'),
     sun: s('<circle cx="12" cy="12" r="4"/><path d="M12 3v1.8M12 19.2V21M4.4 4.4l1.3 1.3M18.3 18.3l1.3 1.3M3 12h1.8M19.2 12H21M4.4 19.6l1.3-1.3M18.3 5.7l1.3-1.3"/>'),
     coins: s('<ellipse cx="12" cy="7.2" rx="6.4" ry="2.9"/><path d="M5.6 7.2v4.4c0 1.6 2.9 2.9 6.4 2.9s6.4-1.3 6.4-2.9V7.2"/><path d="M5.6 11.6V16c0 1.6 2.9 2.9 6.4 2.9s6.4-1.3 6.4-2.9v-4.4"/>'),
+    ytLogo: '<svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5.6" fill="#FF0000"/><path d="M11.3 5.9v8.2l7.1-4.1z" fill="#fff"/></svg>',
     play: s('<circle cx="12" cy="12" r="8.6"/><path d="M10.3 8.7v6.6l5.2-3.3z" fill="currentColor" stroke="none"/>'),
     heart: s('<path d="M12 19.6s-6.9-4.1-6.9-8.7A3.9 3.9 0 0 1 12 8.2a3.9 3.9 0 0 1 6.9 2.7c0 4.6-6.9 8.7-6.9 8.7Z"/>'),
     globe: s('<circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8M12 3.6c2.2 2.4 3.3 5.2 3.3 8.4S14.2 18 12 20.4C9.8 18 8.7 15.2 8.7 12S9.8 6 12 3.6Z"/>'),

@@ -69,8 +69,8 @@ h2.subtitle{font-size:14px;font-weight:400;color:var(--muted);margin:0 0 18px;ma
 .room-card{min-width:0;position:relative;overflow:hidden;border-radius:var(--r-lg);padding:16px 15px 15px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-1);text-align:start;display:flex;flex-direction:column;min-height:132px;transition:transform .18s var(--ease),box-shadow .25s var(--ease)}
 .room-card:active{transform:scale(.982)}
 .room-card__wash{position:absolute;inset:0;opacity:.14;background:var(--hue,#B8452F)}
-.room-card__icon{position:relative;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;background:var(--hue,#B8452F);margin-bottom:auto;box-shadow:0 6px 14px -8px var(--hue,#B8452F)}
-.room-card__icon svg{width:19px;height:19px}
+.room-card__icon{position:relative;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;margin-bottom:auto;box-shadow:0 6px 16px -8px rgba(0,0,0,.45)}
+.room-card__icon svg{width:23px;height:16.5px;display:block}
 .room-card__name{position:relative;font-weight:600;font-size:15.5px;letter-spacing:-.015em;margin-top:16px;line-height:1.3}
 .room-card__meta{position:relative;font-size:11.5px;color:var(--muted);margin-top:2px}
 .room-card__arrow{position:absolute;inset-inline-end:14px;top:16px;color:var(--hue,#B8452F);opacity:.9}
@@ -94,8 +94,8 @@ h2.subtitle{font-size:14px;font-weight:400;color:var(--muted);margin:0 0 18px;ma
 /* ============ room page ============ */
 .room-hero{position:relative;overflow:hidden;border-radius:var(--r-xl);padding:22px 20px;margin:6px 0 20px;background:var(--surface);border:1px solid var(--line)}
 .room-hero__wash{position:absolute;inset:0;opacity:.1;background:var(--hue,#B8452F)}
-.room-hero__icon{position:relative;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--hue,#B8452F);color:#fff;margin-bottom:14px}
-.room-hero__icon svg{width:23px;height:23px}
+.room-hero__icon{position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff;margin-bottom:14px;box-shadow:0 8px 18px -10px rgba(0,0,0,.5)}
+.room-hero__icon svg{width:27px;height:19.3px;display:block}
 .room-hero h1{position:relative;font-size:26px;margin:0 0 6px;letter-spacing:-.03em;font-weight:700;line-height:1.2}
 .room-hero p{position:relative;margin:0;font-size:13.5px;color:var(--ink-2);max-width:44ch}
 .room-hero__count{position:relative;margin-top:14px;display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);white-space:nowrap}
@@ -126,7 +126,7 @@ h2.subtitle{font-size:14px;font-weight:400;color:var(--muted);margin:0 0 18px;ma
 .linkish{color:var(--brick);font-weight:600;font-size:12.5px}
 .chan-actions{display:flex;flex-direction:column;gap:8px;margin-bottom:26px}
 .room-pill{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:999px;background:color-mix(in srgb, var(--hue,#B8452F) 12%, transparent);color:var(--hue,#B8452F);font-size:12.5px;font-weight:600}
-.room-pill svg{width:15px;height:15px}
+.room-pill svg{width:19px;height:13.6px;flex:0 0 auto}
 .sibling-row{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .sibling-row::-webkit-scrollbar{display:none}
 .sibling{flex:0 0 auto;width:96px;scroll-snap-align:start;text-align:center}

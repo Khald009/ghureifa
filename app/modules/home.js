@@ -14,7 +14,7 @@
       return `
         <button class="room-card" data-go="/rooms/${r.id}" style="--hue:${r.hue||'#B8452F'}">
           <span class="room-card__wash"></span>
-          <span class="room-card__icon">${Icons[r.icon]||Icons.rooms}</span>
+          <span class="room-card__icon">${Icons.ytLogo}</span>
           <span class="room-card__arrow">${Icons.chev}</span>
           <span class="room-card__name">${esc(r.name)}</span>
           <span class="room-card__meta"><span class="num">${n}</span> قناة</span>

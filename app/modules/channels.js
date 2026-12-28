@@ -18,7 +18,7 @@
       return `
         <button class="room-card" data-go="/rooms/${r.id}" style="--hue:${r.hue||'#B8452F'}">
           <span class="room-card__wash"></span>
-          <span class="room-card__icon">${Icons[r.icon]||Icons.rooms}</span>
+          <span class="room-card__icon">${Icons.ytLogo}</span>
           <span class="room-card__arrow">${Icons.chev}</span>
           <span class="room-card__name">${esc(r.name)}</span>
           <span class="room-card__meta"><span class="num">${n}</span> ${n===1?'قناة':'قنوات'}</span>
@@ -54,7 +54,7 @@
     return `
       <div class="room-hero" style="--hue:${r.hue||'#B8452F'}">
         <span class="room-hero__wash"></span>
-        <span class="room-hero__icon">${Icons[r.icon]||Icons.rooms}</span>
+        <span class="room-hero__icon">${Icons.ytLogo}</span>
         <h1>${esc(r.name)}</h1>
         <p>${esc(r.description||'')}</p>
         <span class="room-hero__count">${Icons.users}<span><span class="num">${list.length}</span> قناة</span></span>
@@ -107,7 +107,7 @@
         </div>
       </div>
       <div class="chan-stats">${stats.join('')}</div>
-      ${primaryRoom?`<div style="margin-bottom:14px"><span class="room-pill" style="--hue:${primaryRoom.hue||'#B8452F'}">${Icons[primaryRoom.icon]||Icons.rooms}${esc(primaryRoom.name)}</span></div>`:''}
+      ${primaryRoom?`<div style="margin-bottom:14px"><span class="room-pill" style="--hue:${primaryRoom.hue||'#B8452F'}">${Icons.ytLogo}${esc(primaryRoom.name)}</span></div>`:''}
       <p class="chan-desc">${esc(c.summary||c.description||'القناة دي ملهاش وصف مكتوب على يوتيوب.')}</p>
       ${(c.summary&&c.description)?`<details style="margin:-10px 0 20px"><summary class="linkish" style="cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:4px">وصف القناة الأصلي <span style="font-size:10px">▾</span></summary><p class="chan-desc" style="margin:10px 0 0;font-size:13px;color:var(--muted)">${esc(c.description)}</p></details>`:''}
       ${tags?`<div class="chan-stats" style="margin-top:-6px">${tags}</div>`:''}
