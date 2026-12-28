@@ -298,3 +298,46 @@ html,body{height:auto;min-height:100%}
 .pick__box{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb, var(--ink) 6%, transparent);color:var(--muted)}
 .pick__box svg{width:14px;height:14px}
 .pick.is-on .pick__box{background:var(--brick);color:#fff}
+
+/* ============ الامتحانات ============ */
+.exam-total{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.deck-list{display:flex;flex-direction:column;gap:12px}
+.deck{display:flex;gap:12px;padding:10px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-1)}
+.deck__cover{flex:0 0 auto;width:92px;height:118px;border-radius:14px;overflow:hidden;background:var(--paper-2);display:grid;place-items:center;color:var(--muted)}
+.deck__cover img{width:100%;height:100%;object-fit:cover}
+.deck__cover svg{width:26px;height:26px}
+.deck__body{flex:1;min-width:0;display:flex;flex-direction:column}
+.deck__main{text-align:start;display:block;padding:2px 2px 0}
+.deck__title{display:block;font-size:15.5px;font-weight:700;letter-spacing:-.02em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deck__sub{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
+.deck__acts{display:flex;gap:8px;margin-top:auto;padding:0 2px 2px}
+.deck__act{flex:1;height:36px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:600;border:1px solid var(--line-strong);color:var(--ink)}
+.deck__act svg{width:15px;height:15px}
+.deck__act--rev{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.deck__act--memo{background:transparent}
+
+.exam-head{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.exam-head__id{flex:1;min-width:0}
+.exam-head__title{font-size:16.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exam-head__sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+.exam-mode{flex:0 0 auto;height:38px;padding:0 13px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;background:color-mix(in srgb, var(--brick) 10%, transparent);color:var(--brick);border:1px solid color-mix(in srgb, var(--brick) 24%, transparent)}
+.exam-mode svg{width:15px;height:15px}
+.exam-prog{height:4px;border-radius:99px;background:color-mix(in srgb, var(--ink) 8%, transparent);overflow:hidden;margin:0 0 14px}
+.exam-prog i{display:block;height:100%;background:var(--brick);border-radius:99px;transition:width .25s var(--ease)}
+.exam-stage{position:relative;min-height:220px;border-radius:var(--r-lg);overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-1)}
+.exam-img{display:block;width:100%;max-height:62vh;object-fit:contain;background:var(--surface-2);cursor:zoom-in}
+.exam-counter{direction:ltr;position:absolute;inset-inline-start:10px;bottom:10px;height:28px;padding:0 11px;border-radius:999px;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:var(--ink);background:color-mix(in srgb, var(--paper) 88%, transparent);border:1px solid var(--line);backdrop-filter:blur(6px)}
+.exam-text{margin:14px 0 0;padding:14px 16px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line);transition:opacity .2s var(--ease),max-height .25s var(--ease)}
+.exam-text__label{display:inline-block;font-size:11px;font-weight:700;color:var(--brick);margin-bottom:6px;letter-spacing:.02em}
+.exam-text p{margin:0;font-size:14.5px;line-height:1.85;color:var(--ink-2);white-space:pre-line}
+.exam-text.is-empty p{color:var(--muted);font-style:normal}
+.exam-text.is-hidden{display:none}
+.exam-reveal{margin-top:12px}
+.exam-nav{display:flex;gap:10px;margin-top:16px}
+.exam-nav .btn{flex:1}
+.exam-nav .btn svg{width:16px;height:16px}
+
+.viewer{position:fixed;inset:0;z-index:90;background:rgba(10,8,6,.94);display:grid;place-items:center;padding:14px;opacity:0;transition:opacity .2s var(--ease)}
+.viewer.on{opacity:1}
+.viewer img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.viewer__cap{position:absolute;bottom:14px;inset-inline:0;text-align:center;color:#fff;opacity:.75;font-size:12px}

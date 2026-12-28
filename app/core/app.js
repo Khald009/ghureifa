@@ -36,6 +36,20 @@ window.App = (function(){
     if(stack.length > 1){ stack.pop(); const prev = stack[stack.length-1]; history.back(); }
     else navigate('/');
   }
+  function roomPath(r){
+    if(!r) return '/rooms';
+    return r.kind === 'exams' ? '/exams' : '/rooms/' + r.id;
+  }
+  function roomMeta(r){
+    if(!r) return '';
+    if(r.kind === 'exams'){
+      const n = (Store.exams() || []).reduce(function(a,d){ return a + ((d.slides||[]).length); }, 0);
+      return n + (n === 1 ? ' صورة' : ' صور');
+    }
+    const c = Store.byRoom(r.id).length;
+    return c + (c === 1 ? ' قناة' : ' قنوات');
+  }
+
   function openExternal(url){
     try{
       if(window.AndroidBridge && AndroidBridge.openUrl){ AndroidBridge.openUrl(url); return; }
@@ -174,5 +188,5 @@ window.App = (function(){
     Store.onChange(function(){ render(); });
     Store.sync().then(function(r){ if(r.updated) render(); });
   }
-  return {registerSection, sections, navigate, back, render, start, openExternal, path, refresh, toast, fixScroll};
+  return {registerSection, sections, navigate, back, render, start, openExternal, path, refresh, toast, fixScroll, roomPath, roomMeta};
 })();

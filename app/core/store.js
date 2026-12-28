@@ -5,7 +5,8 @@
 */
 window.Store = (function(){
   const LS = { theme:'ghureifa.theme', recents:'ghureifa.recents', cache:'ghureifa.cache.v1', synced:'ghureifa.syncedAt',
-               rooms:'ghureifa.customRooms', adds:'ghureifa.roomAdds', dels:'ghureifa.roomRemoves', favs:'ghureifa.roomFavs' };
+               rooms:'ghureifa.customRooms', adds:'ghureifa.roomAdds', dels:'ghureifa.roomRemoves', favs:'ghureifa.roomFavs',
+               examLocal:'ghureifa.examLocal' };
   const BUNDLED = window.GHREEFA || {app:{name:'رِواق'}, rooms:[], channels:[], news:[]};
   let data = null;
   let syncing = false;
@@ -104,6 +105,27 @@ window.Store = (function(){
     });
     return list;
   }
+  /* ---------- الامتحانات: decks of slide images + explanations ---------- */
+  function localExams(){
+    const l = jget(LS.examLocal, []);
+    return Array.isArray(l) ? l : [];
+  }
+  function exams(){
+    const remote = (get().exams && get().exams.decks) || [];
+    return remote.concat(localExams());
+  }
+  function exam(id){ return exams().find(d=>d.id===id); }
+  function examImg(slide, local){
+    const src = (slide && slide.img) || '';
+    if(!src) return '';
+    if(/^(https?:|data:|file:|content:)/i.test(src)) return src;
+    const rel = src.replace(/^\/+/,'');
+    if(local) return 'data/' + rel;                    // shipped inside the APK
+    const b = base();
+    return b ? (b.replace(/\/$/,'') + '/' + rel) : rel; // straight from the repo
+  }
+  function saveLocalExams(list){ jset(LS.examLocal, list || []); emit(); }
+
   function news(){ return (get().news||[]).slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))); }
   function syncedAt(){ return localStorage.getItem(LS.synced) || ''; }
 
@@ -124,14 +146,16 @@ window.Store = (function(){
     if(!base()) return {updated:false, error:'no dataBase'};
     syncing = true;
     try{
-      const [rooms, channels, news] = await Promise.all([
-        fetchJson('rooms.json'), fetchJson('channels.json'), fetchJson('news.json').catch(()=>null)
+      const [rooms, channels, news, exams] = await Promise.all([
+        fetchJson('rooms.json'), fetchJson('channels.json'), fetchJson('news.json').catch(()=>null),
+        fetchJson('exams.json').catch(()=>null)
       ]);
-      const next = {rooms, channels, news: news || []};
+      const next = {rooms, channels, news: news || [], exams: exams || {decks:[]}};
       const prev = get();
       const changed = JSON.stringify(prev.channels||[]) !== JSON.stringify(channels) ||
                       JSON.stringify(prev.rooms||[]) !== JSON.stringify(rooms) ||
-                      JSON.stringify(prev.news||[]) !== JSON.stringify(next.news);
+                      JSON.stringify(prev.news||[]) !== JSON.stringify(next.news) ||
+                      JSON.stringify(prev.exams||{}) !== JSON.stringify(next.exams);
       if(changed || opts.force){
         data = Object.assign({}, prev, next);
         localStorage.setItem(LS.cache, JSON.stringify(next));
@@ -236,7 +260,8 @@ window.Store = (function(){
     const r = recents().filter(x=>x!==id); r.unshift(id);
     localStorage.setItem(LS.recents, JSON.stringify(r.slice(0,6)));
   }
-  return {load, get, rooms, room, isCustom, createRoom, updateRoom, deleteRoom,
+  return {load, get, exams, exam, examImg, saveLocalExams, localExams,
+          rooms, room, isCustom, createRoom, updateRoom, deleteRoom,
           addToRoom, removeFromRoom, hiddenInRoom, restoreRoom, roomAdds, roomDels,
           favs, isFav, toggleFav, channels, allChannels, channel, byRoom, news, sync, syncedAt, onChange, checkUpdate, startUpdate, verCode, localCode, cmpVer,
           theme, setTheme, applyTheme, recents, pushRecent, base};

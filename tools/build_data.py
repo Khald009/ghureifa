@@ -13,6 +13,7 @@ bundle = {
   'rooms': rd(os.path.join(ROOT,'app/data/rooms.json')),
   'channels': rd(a.channels),
   'news': rd(os.path.join(ROOT,'app/data/news.json')) if os.path.exists(os.path.join(ROOT,'app/data/news.json')) else [],
+  'exams': rd(os.path.join(ROOT,'app/data/exams.json')) if os.path.exists(os.path.join(ROOT,'app/data/exams.json')) else {'decks':[]},
 }
 out = os.path.join(ROOT,'app/data/bundle.js')
 with open(out,'w',encoding='utf-8') as f:
