@@ -85,6 +85,7 @@
         <button class="exam-mode" data-go="/exams/${esc(d.id)}${mode==='memo'?'':'/memo'}">${mode==='memo'?Icons.book2:Icons.check}<span>${mode==='memo'?'مراجعة':'حفظ'}</span></button>
       </div>
       <div class="exam-prog"><i id="exam-bar" style="width:0%"></i></div>
+      <div class="exam-group" id="exam-group" hidden></div>
       <div class="exam-stage" id="exam-stage">
         <img id="exam-img" class="exam-img" src="" alt="">
         <span class="exam-counter">صورة <b id="exam-i" class="num">1</b> من <span id="exam-n" class="num">${st.n}</span></span>
@@ -95,7 +96,7 @@
         <button class="btn btn--ghost" id="exam-prev">${Icons.back}<span>السابق</span></button>
         <button class="btn btn--primary" id="exam-next"><span>التالي</span>${Icons.chev}</button>
       </div>
-      <p class="sync-box__note" style="text-align:center;margin-top:10px">${mode==='memo'?'دوس على الصورة تكبّرها.':'اسحب يمين أو شمال للتنقل.'}</p>
+      <p class="sync-box__note" id="exam-note" style="text-align:center;margin-top:10px">${mode==='memo'?'دوس على الصورة تكبّرها.':'اسحب يمين أو شمال للتنقل.'}</p>
     `;
   }
 
@@ -116,6 +117,8 @@
     if(m) state.i = parseInt(m[1], 10) || 0;
 
     const stage = root.querySelector('#exam-stage');
+    const grp = root.querySelector('#exam-group');
+    const note = root.querySelector('#exam-note');
     const label = root.querySelector('#exam-text-label');
     const revWrap = root.querySelector('#exam-reveal-wrap');
     const revBtn = root.querySelector('#exam-reveal');
@@ -132,6 +135,11 @@
         img.alt = d.title || '';
       } else {
         img.removeAttribute('src');
+      }
+      if(note) note.textContent = hasImg ? (mode==='memo' ? 'دوس على الصورة تكبّرها.' : 'اسحب يمين أو شمال للتنقل.') : 'اقلب الكروت من الأزرار تحت.';
+      if(grp){
+        const g = (s.group || '').trim();
+        if(g){ grp.textContent = g; grp.hidden = false; } else { grp.hidden = true; grp.textContent = ''; }
       }
       if(ci) ci.textContent = String(state.i + 1);
       if(bar) bar.style.width = Math.round(((state.i + 1) / slides.length) * 100) + '%';

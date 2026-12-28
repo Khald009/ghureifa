@@ -117,66 +117,79 @@
     {
      "id": "lys1",
      "kind": "memo",
+     "group": "الليسوسومات",
      "text": "الليسوسومات أول واحد وصفها دي دوف (de Duve) وطلابه.\nجواها إنزيمات هاضمة بتشتغل في وسط حمضي، زي acid phosphatase وribonuclease وdeoxyribonuclease.\nشغلها: تهضم أو تحلل المواد الزايدة اللي الخلية مش محتاجاها.\nLysosomes were first described by de Duve and his students.\nThey contain hydrolytic enzymes that work in an acidic medium, such as acid phosphatase, ribonuclease and deoxyribonuclease.\nTheir job: digest or break down the extra materials the cell does not need."
     },
     {
      "id": "lys2",
      "kind": "memo",
+     "group": "الليسوسومات",
      "text": "الليسوسومات اسمها «أكياس الانتحار» (suicide sacs).\nلو الغشاء اللي حواليها انفجر، الإنزيمات اللي جواها بتتطلق في السيتوبلازم، فتهضم وتحلل تراكيب الخلية التانية، وده بيوصل لتحلل الخلية وموتها.\nLysosomes are called suicide sacs.\nIf the membrane around them explodes, their enzymes are released into the cytoplasm and digest other cell structures, which leads to the breakdown and death of the cell."
     },
     {
      "id": "lys3",
      "kind": "memo",
+     "group": "الليسوسومات",
      "text": "وظايف تانية للليسوسومات:\n١) بتشيل بعض تراكيب الأنسجة بالبلع والهضم، زي ذيل الشرغوف (tadpole) لما بيتحول لضفدع كامل.\n٢) الليسوسومات اللي في الحيوان المنوي بتساعده يخترق البويضة وقت التلقيح.\nTwo more jobs:\n1) They remove some tissue structures by swallowing and digesting them, like the tadpole's tail when it turns into an adult frog.\n2) Lysosomes in the sperm help it penetrate the egg during fertilization."
     },
     {
      "id": "cen1",
      "kind": "memo",
+     "group": "السنتروسوم والكروموسومات",
      "text": "السنتروسوم موجود في أغلب خلايا الحيوان، ودوره مهم في انقسام الخلية.\nبيتكوّن من حبيبتين مركزيتين (centriole).\nوقت الانقسام الحبيبتين بيتفصلوا عن بعض، وكل واحدة بتتجه لقطب من قطبي الخلية.\nThe centrosome is in most animal cells, and it plays an important role in cell division.\nIt is made of two central granules (centrioles).\nDuring division the two granules separate, and each one moves to one pole of the cell."
     },
     {
      "id": "chr1",
      "kind": "memo",
+     "group": "السنتروسوم والكروموسومات",
      "text": "الكروموسومات هي المادة الوراثية لكل الكائنات، لأنها فيها الجينات.\nكل نوع ليه عدد ثابت من الكروموسومات.\nالعدد ممكن يختلف حسب الجنس، والفرق بيكون في الكروموسومات الجنسية.\nمثال: أنثى الحشرات عندها كروموسومين جنسيين (XX)، والذكر عنده واحد (X).\nChromosomes are the genetic material of all organisms, because they carry the genes.\nEvery species has a fixed number of chromosomes.\nThe number can differ with sex, and the difference is in the sex chromosomes.\nExample: a female insect has two sex chromosomes (XX), and the male has one (X)."
     },
     {
      "id": "chr2",
      "kind": "memo",
+     "group": "السنتروسوم والكروموسومات",
      "text": "السنترومير منطقة لامعة على الكروموسوم.\nوهي من أهم مناطق الكروموسوم، لأنها بتتحكم في اتجاه حركة الكروموسومات للقطبين وقت الانقسام.\nThe centromere is a bright region on the chromosome.\nIt is one of the most important regions, because it controls the direction the chromosomes move to the two poles during division."
     },
     {
      "id": "chr3",
      "kind": "memo",
+     "group": "السنتروسوم والكروموسومات",
      "text": "مكان السنترومير بيختلف من كروموسوم للتاني، وعلى كده الكروموسومات أربع أنواع:\n١) ميتاسنترك: السنترومير في الوسط، فالكروموسوم بينقسم لذراعين متساويين.\n٢) سبميتاسنترك: السنترومير قريب من الوسط، فالذراعين غير متساويين.\n٣) أكروسنترك: السنترومير قريب من الطرف، فله ذراع طويل وذراع قصير.\n٤) تيلوسنترك: السنترومير في الطرف، فبيبان ذراع واحد، ويمكن يكون فيه ذراع رفيع جدًا.\nThe centromere position differs from one chromosome to another, and on this basis chromosomes are four types:\n1) Metacentric: the centromere is in the middle, so the chromosome has two equal arms.\n2) Submetacentric: the centromere is near the middle, so the two arms are unequal.\n3) Acrocentric: the centromere is near the end, so it has a very long arm and a short arm.\n4) Telocentric: the centromere is at the end, so it looks like one arm, with a possible very fine arm."
     },
     {
      "id": "div1",
      "kind": "memo",
+     "group": "الانقسامات — أهم حاجة للمقالي",
      "text": "انقسام الخلية نوعين: ١) الميتوز (mitosis) ٢) الميوز (meiosis).\nالمحاضرة شرحت الميتوز بمراحله بالتفصيل، والميوز مذكورة كنوع تاني بس.\nCell division has two types: 1) mitosis 2) meiosis.\nThe lecture explains mitosis and its stages in detail, and names meiosis as the second type."
     },
     {
      "id": "div2",
      "kind": "memo",
+     "group": "الانقسامات — أهم حاجة للمقالي",
      "text": "الميتوز بيحصل في كل الخلايا الجسمية للكائن.\nعملية ديناميكية مستمرة: عدد الخلايا بيزيد، والحيوان بينمو ويكبر.\nعدد الكروموسومات الكلي بيفضل ثابت، والخلايا الناتجة شبه الخلية الأم.\nمراحل الميتوز كلها مع بعض بتسمى الطور الانقسامي (mitotic phase).\nMitosis happens in all somatic cells of the organism.\nIt is a continuous dynamic process: the number of cells increases and the animal grows.\nThe total number of chromosomes stays the same, and the new cells are like the parent cell.\nAll the stages of mitosis together are called the mitotic phase."
     },
     {
      "id": "div3",
      "kind": "memo",
+     "group": "الانقسامات — أهم حاجة للمقالي",
      "text": "الطور التمهيدي (Prophase):\nحجم النواة بيكبر لأنها بتمتص ماء وأملاح ومواد كيميائية من السيتوبلازم، فتركيز السائل النووي بيقل، وخيوط شبكة الكروماتين تتباعد عن بعض.\nالكروموسومات بتبدأ تقصر وتتخن، وكل كروموسوم بيبان مكوّن من كروماتيدتين متصلتين عند السنترومير.\nالسنتروسوم بينقسم لحبيبتين، واحدة تفضل والتانية تروح القطب التاني وتكوّن المغزل (spindle).\nفي آخر الطور الكروموسومات بتوصل لأقصر طول ليها، والنوية والغشاء النووي بيختفوا تدريجيًا والكروموسومات بتتفرش في السيتوبلازم.\nProphase:\nThe nucleus gets bigger by absorbing water, salts and chemicals from the cytoplasm, so the nuclear fluid becomes less concentrated and the chromatin threads separate.\nThe chromosomes shorten and thicken, and each one appears as two chromatids joined at the centromere.\nThe centrosome divides into two granules; one stays and the other moves to the opposite pole to form the spindle.\nAt the end the chromosomes reach their shortest length, and the nucleolus and nuclear membrane gradually disappear."
     },
     {
      "id": "div4",
      "kind": "memo",
+     "group": "الانقسامات — أهم حاجة للمقالي",
      "text": "الطور الاستوائي (Metaphase):\nالكروموسومات بتترتب على المستوى الاستوائي للخلية (الصفيحة الاستوائية / metaphase plate).\nفي الطور ده بنعرف العدد الحقيقي والشكل الحقيقي للكروموسومات.\nMetaphase:\nThe chromosomes line up at the equatorial plane of the cell (the metaphase plate).\nIn this phase the true number and the true shape of the chromosomes can be identified."
     },
     {
      "id": "div5",
      "kind": "memo",
+     "group": "الانقسامات — أهم حاجة للمقالي",
      "text": "الطور الانفصالي (Anaphase):\nالسنتروميرات بتنقسم، فالكروماتيدات بتفصل عن بعض.\nالمغزل بيبدأ ينقبض ناحية القطبين ويسحب معاه الكروماتيدات المنفصلة، واللي بتسمى بعد كده كروموسومات.\nكل قطب بياخد عدد متساوي من الكروموسومات، والعدد ده بيساوي عدد كروموسومات الخلية الأم.\nAnaphase:\nThe centromeres divide, so the chromatids separate from each other.\nThe spindle contracts toward the poles and pulls the separated chromatids, which are now called chromosomes.\nEach pole gets an equal number of chromosomes, equal to the number in the mother cell."
     },
     {
      "id": "div6",
      "kind": "memo",
+     "group": "الانقسامات — أهم حاجة للمقالي",
      "text": "الطور النهائي (Telophase):\nلما الكروموسومات توصل للقطبين، المغزل بيختفي، وبعدها بتظهر النواة والسائل النووي والغشاء النووي.\nفبتتكوّن نواة وعدد متساوي من الكروموسومات عند كل قطب.\nTelophase:\nWhen the chromosomes reach the two poles, the spindle disappears, then the nucleus, nuclear fluid and nuclear membrane appear.\nSo a nucleus with an equal number of chromosomes forms at each pole."
     }
    ]
