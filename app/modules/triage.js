@@ -1,9 +1,9 @@
 /* فرز القنوات — مهمة / غير مهمة بس تفضل / غير مهمة وتتلغي.
-   الحالة بتتحفظ محليًا لحظيًا، وفي الآخر ملف JSON يتنزّل أو يترفع على جيتهاب. */
+   الحالة بتتحفظ محليًا لحظيًا، وفي الآخر ملف JSON بيتحفظ على التليفون ويتفتح شير
+   عشان يتبعت على واتساب. مفيش توكن ولا رفع على أي حاجة. */
 (function(){
   const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const KEY = 'ghureifa.triage.v1';
-  const TKEY = 'ghureifa.ghtoken';
   const DEC = [
     {k:'important', ar:'مهمة',      cls:'t-imp'},
     {k:'keep',      ar:'تفضل',      cls:'t-keep'},
@@ -118,9 +118,8 @@
       <div id="tri-list">${listHtml()}</div>
       <div class="tri-export">
         <b>خلّصت؟ ابعت الملف</b>
-        <p>الملف فيه كل قناة وتصنيفها. ارفعه على جيتهاب عشان أقراه وأطبّق على حسابك: المهمة الجرس شغال، واللي تفضل الجرس مقفول، واللي في الإلغاء يتلغي الاشتراك.</p>
-        <button class="btn btn--primary btn--block" id="tri-gh">${Icons.check}<span>ارفع الملف على جيتهاب</span></button>
-        <button class="btn btn--ghost btn--block" id="tri-dl" style="margin-top:8px">${Icons.layers}<span>نزّل الملف عندي</span></button>
+        <p>الملف فيه كل قناة وتصنيفها. اضغط الزرار، وبعدها اختار واتساب وابعتُهولي — وأنا أطبّق على حسابك: المهمة الجرس شغال، واللي تفضل الجرس مقفول، واللي في الإلغاء يتلغي الاشتراك.</p>
+        <button class="btn btn--primary btn--block" id="tri-dl">${Icons.check}<span>نزّل الملف وابعته</span></button>
         <div class="tri-note" id="tri-note"></div>
       </div>`;
   }
@@ -137,69 +136,43 @@
     n.className = 'tri-note' + (tone? ' is-'+tone : '');
   }
 
-  function b64(str){
-    const bytes = new TextEncoder().encode(str);
-    let bin = '';
-    bytes.forEach(function(b){ bin += String.fromCharCode(b); });
-    return btoa(bin);
+  function fileName(){
+    const d = new Date(), p = n => (n<10?'0':'')+n;
+    return 'rewaq-channel-triage-'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'.json';
   }
 
-  async function upload(token){
+  function doExport(root){
     const body = buildJson();
     const text = JSON.stringify(body, null, 1);
-    const path = 'app/data/triage.json';
-    const api = 'https://api.github.com/repos/Khald009/ghureifa/contents/' + path;
-    const H = {'Authorization':'Bearer '+token, 'Accept':'application/vnd.github+json'};
-    let sha = null;
+    const name = fileName();
+    const bridge = window.AndroidBridge;
+    if(bridge && typeof bridge.shareJson === 'function'){
+      let r = null, raw = '';
+      try{ raw = bridge.shareJson(name, text); }catch(e){ raw = String(e && e.message || e); }
+      try{ r = JSON.parse(raw); }catch(e){}
+      if(r && r.ok){
+        note(root, 'الملف جاهز ('+name+' — '+body.classified+' قناة من '+body.total+'). اختار واتساب من القايمة اللي فتحت وابعته.', 'ok');
+      }else{
+        note(root, 'مقدرتش أحفظ الملف على التليفون: '+((r && r.error) || raw || 'سبب مش معروف'), 'bad');
+      }
+      return;
+    }
+    /* لو التطبيق مش أندرويد (معاينة على الكمبيوتر): تنزيل عادي من المتصفح */
     try{
-      const r = await fetch(api + '?t=' + Date.now(), {headers:H, cache:'no-store'});
-      if(r.ok){ const j = await r.json(); sha = j.sha || null; }
-    }catch(e){}
-    const payload = {message:'فرز القنوات: '+body.classified+' من '+body.total, content:b64(text)};
-    if(sha) payload.sha = sha;
-    const res = await fetch(api, {method:'PUT', headers:Object.assign({'Content-Type':'application/json'}, H), body:JSON.stringify(payload)});
-    if(!res.ok){ const t = await res.text(); throw new Error('HTTP '+res.status+' '+t.slice(0,120)); }
-    return body;
-  }
-
-  function tokenSheet(root){
-    const t = localStorage.getItem(TKEY) || '';
-    const wrap = document.createElement('div');
-    wrap.className = 'upd-modal';
-    wrap.innerHTML = `<div class="upd-modal__card">
-      <b>توكن جيتهاب (مرة واحدة بس)</b>
-      <span>اعمل توكن من GitHub → Settings → Developer settings → Fine-grained tokens، واختار ريبو ghureifa وبس، وصلاحية Contents: Read and write. التوكن بيتحفظ على تليفونك بس، مش بيدخل الريبو ولا الـAPK.</span>
-      <input class="tri-search" id="tri-tok" type="password" placeholder="ghp_..." value="${esc(t)}" style="margin:10px 0">
-      <div class="upd-modal__row">
-        <button class="btn btn--primary" data-save>احفظ وارفع</button>
-        <button class="btn btn--ghost" data-close>إلغاء</button>
-      </div>
-    </div>`;
-    document.body.appendChild(wrap);
-    function close(){ wrap.remove(); }
-    wrap.querySelector('[data-close]').addEventListener('click', close);
-    wrap.addEventListener('click', function(e){ if(e.target === wrap) close(); });
-    wrap.querySelector('[data-save]').addEventListener('click', async function(){
-      const v = wrap.querySelector('#tri-tok').value.trim();
-      if(!v){ return; }
-      localStorage.setItem(TKEY, v);
-      close();
-      await doUpload(root, v);
-    });
-  }
-
-  async function doUpload(root, token){
-    note(root, 'بيرفع…');
-    try{
-      const body = await upload(token);
-      note(root, 'اترفع تمام: '+body.classified+' قناة من '+body.total+' في app/data/triage.json', 'ok');
+      const blob = new Blob([text], {type:'application/json'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      note(root, 'الملف اتنزّل: '+name+' — '+body.classified+' قناة من '+body.total, 'ok');
     }catch(e){
-      note(root, 'الرفع مانفعش: '+String(e && e.message || e), 'bad');
+      note(root, 'التنزيل مانفعش: '+String(e && e.message || e), 'bad');
     }
   }
 
   function mount(root){
     state = {q:'', f:'unclassified', shown:40};
+    try{ localStorage.removeItem('ghureifa.ghtoken'); }catch(e){}
     const qs = (location.hash.split('?')[1] || '');
     const fm = qs.match(/(?:^|&)f=([a-z]+)/);
     if(fm && ['unclassified','important','keep','off','all'].indexOf(fm[1]) >= 0){
@@ -215,21 +188,7 @@
       const b = e.target.closest('[data-dec]');
       if(b){ set(b.dataset.id, b.dataset.dec); repaint(root); return; }
       if(e.target.closest('#tri-more')){ state.shown += 40; repaint(root); return; }
-      if(e.target.closest('#tri-dl')){
-        const body = buildJson();
-        const blob = new Blob([JSON.stringify(body, null, 1)], {type:'application/json'});
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'rewaaq-channel-triage.json';
-        document.body.appendChild(a); a.click(); a.remove();
-        note(root, 'الملف اتنزّل: '+body.classified+' قناة من '+body.total, 'ok');
-        return;
-      }
-      if(e.target.closest('#tri-gh')){
-        const t = localStorage.getItem(TKEY);
-        if(t) doUpload(root, t); else tokenSheet(root);
-        return;
-      }
+      if(e.target.closest('#tri-dl')){ doExport(root); return; }
     });
   }
 

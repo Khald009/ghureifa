@@ -11,6 +11,11 @@ import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.webkit.JavascriptInterface;
+import android.content.ContentValues;
+import android.os.Environment;
+import android.provider.MediaStore;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -62,6 +67,18 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient());
         web.setWebChromeClient(new WebChromeClient());
         web.addJavascriptInterface(new Bridge(), "AndroidBridge");
+        /* blob:/data: downloads can't be handled by the WebView; page code handles those natively.
+           Anything else (http links) opens outside the app instead of dying silently. */
+        web.setDownloadListener(new android.webkit.DownloadListener() {
+            public void onDownloadStart(String url, String ua, String cd, String mime, long len) {
+                if (url == null || url.startsWith("blob:") || url.startsWith("data:")) return;
+                try {
+                    Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                    i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(i);
+                } catch (Throwable ignored) {}
+            }
+        });
         web.loadUrl("file:///android_asset/index.html");
         setContentView(web);
         handleRedirect(getIntent());
@@ -339,6 +356,71 @@ public class MainActivity extends Activity {
             new Thread(new Runnable() {
                 public void run() { download(url, ver); }
             }).start();
+        }
+
+        /**
+         * Writes a text file (the channel-triage JSON) on the phone and opens the
+         * system share sheet so it can be sent to WhatsApp. Returns JSON:
+         * {"ok":true,"name":...,"path":...,"downloads":true|false} or {"ok":false,"error":...}
+         */
+        @JavascriptInterface
+        public String shareJson(String filename, String content) {
+            String name = (filename == null || filename.length() == 0)
+                    ? "rewaq-channel-triage.json" : filename.replace("/", "_").replace("\\", "_");
+            try {
+                File dir = ShareProvider.dir(MainActivity.this);
+                File f = new File(dir, name);
+                FileOutputStream fos = new FileOutputStream(f);
+                fos.write(content == null ? "{}".getBytes("UTF-8") : content.getBytes("UTF-8"));
+                fos.close();
+
+                boolean inDownloads = false;
+                try {
+                    if (Build.VERSION.SDK_INT >= 29) {
+                        ContentValues v = new ContentValues();
+                        v.put(MediaStore.Downloads.DISPLAY_NAME, name);
+                        v.put(MediaStore.Downloads.MIME_TYPE, "application/json");
+                        v.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/rewaq");
+                        Uri dst = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
+                        if (dst != null) {
+                            OutputStream os = getContentResolver().openOutputStream(dst);
+                            if (os != null) {
+                                os.write(content == null ? "{}".getBytes("UTF-8") : content.getBytes("UTF-8"));
+                                os.close();
+                                inDownloads = true;
+                            }
+                        }
+                    }
+                } catch (Throwable ignored) {}
+
+                final Uri uri = Uri.parse("content://" + ShareProvider.AUTHORITY + "/" + Uri.encode(name));
+                runOnUiThread(new Runnable() {
+                    public void run() {
+                        try {
+                            Intent send = new Intent(Intent.ACTION_SEND);
+                            send.setType("application/json");
+                            send.putExtra(Intent.EXTRA_STREAM, uri);
+                            send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                            Intent c = Intent.createChooser(send, "ابعت ملف فرز القنوات");
+                            c.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                            startActivity(c);
+                        } catch (Throwable t) {
+                            try {
+                                Intent view = new Intent(Intent.ACTION_VIEW);
+                                view.setDataAndType(uri, "application/json");
+                                view.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+                                startActivity(view);
+                            } catch (Throwable ignored) {}
+                        }
+                    }
+                });
+
+                return "{\"ok\":true,\"name\":\"" + name + "\",\"path\":\""
+                        + f.getAbsolutePath().replace("\"", " ") + "\",\"downloads\":" + inDownloads + "}";
+            } catch (Throwable t) {
+                String m = String.valueOf(t.getMessage()).replace("\"", " ").replace("\\", " ");
+                return "{\"ok\":false,\"error\":\"" + m + "\"}";
+            }
         }
     }
 }
