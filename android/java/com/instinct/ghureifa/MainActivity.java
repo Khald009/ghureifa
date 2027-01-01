@@ -116,20 +116,35 @@ public class MainActivity extends Activity {
 
     /* ---------- download + install ---------- */
     private void download(final String url, final String ver) {
-        File out = new File(getCacheDir(), "ghureifa-update.apk");
         HttpURLConnection c = null;
+        File out = new File(getCacheDir(), "ghureifa-update.apk");
         try {
             js("window.__updStage&&window.__updStage('start')");
-            URL u = new URL(url);
-            c = (HttpURLConnection) u.openConnection();
-            c.setInstanceFollowRedirects(true);
-            c.setConnectTimeout(20000);
-            c.setReadTimeout(30000);
-            c.setRequestProperty("User-Agent", "ghureifa-android");
-            c.setRequestProperty("Accept", "application/octet-stream");
-            int code = c.getResponseCode();
-            if (code != 200) throw new Exception("HTTP " + code);
-            long total = c.getContentLengthLong();
+            if (url == null || url.trim().length() == 0) throw new Exception("مفيش لينك تحميل");
+            String target = url.trim();
+            int hop = 0;
+            while (true) {
+                c = (HttpURLConnection) new URL(target).openConnection();
+                c.setInstanceFollowRedirects(false);
+                c.setConnectTimeout(20000);
+                c.setReadTimeout(45000);
+                c.setRequestProperty("User-Agent", "rewaq-android");
+                c.setRequestProperty("Accept", "*/*");
+                int code = c.getResponseCode();
+                if (code == 301 || code == 302 || code == 303 || code == 307 || code == 308) {
+                    String loc = c.getHeaderField("Location");
+                    c.disconnect();
+                    c = null;
+                    if (loc == null || loc.length() == 0) throw new Exception("تحويل من غير عنوان");
+                    target = loc.startsWith("http") ? loc : new URL(new URL(target), loc).toString();
+                    if (++hop > 6) throw new Exception("تحويلات كتير");
+                    continue;
+                }
+                if (code != 200) throw new Exception("HTTP " + code);
+                break;
+            }
+            long total = -1;
+            try { total = c.getContentLengthLong(); } catch (Throwable ignored) {}
             InputStream in = c.getInputStream();
             FileOutputStream fo = new FileOutputStream(out);
             byte[] buf = new byte[65536];
@@ -141,13 +156,18 @@ public class MainActivity extends Activity {
                 if (total > 0) {
                     int pct = (int) (done * 100 / total);
                     if (pct != last) { last = pct; js("window.__updStage&&window.__updStage('progress'," + pct + ")"); }
+                } else if (done / 1048576 != last) {
+                    last = (int) (done / 1048576);
+                    js("window.__updStage&&window.__updStage('mb'," + last + ")");
                 }
             }
             fo.flush(); fo.close(); in.close();
-            if (total > 0 && done != total) throw new Exception("download incomplete");
+            if (total > 0 && done != total) throw new Exception("التحميل ناقص");
+            if (done < 1048576) throw new Exception("الملف اللي نزل صغير أوي");
+            js("window.__updStage&&window.__updStage('installing')");
             install(out);
-        } catch (Exception e) {
-            String m = String.valueOf(e.getMessage()).replace("\\", " ").replace("'", " ");
+        } catch (Throwable e) {
+            String m = String.valueOf(e.getMessage() == null ? e.toString() : e.getMessage()).replace("\\", " ").replace("'", " ");
             js("window.__updStage&&window.__updStage('error','" + m + "')");
         } finally {
             if (c != null) c.disconnect();
@@ -156,6 +176,11 @@ public class MainActivity extends Activity {
 
     private void install(File apk) {
         try {
+            if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
+                js("window.__updStage&&window.__updStage('error','محتاج تسمح للتطبيق إنه يثبّت تطبيقات')");
+                openInstallSettingsFromUi();
+                return;
+            }
             PackageInstaller pi = getPackageManager().getPackageInstaller();
             PackageInstaller.SessionParams sp =
                     new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
@@ -174,10 +199,23 @@ public class MainActivity extends Activity {
             if (Build.VERSION.SDK_INT >= 31) flags |= PendingIntent.FLAG_MUTABLE;
             PendingIntent pend = PendingIntent.getBroadcast(this, id, cb, flags);
             session.commit(pend.getIntentSender());
-        } catch (Exception e) {
-            String m = String.valueOf(e.getMessage()).replace("\\", " ").replace("'", " ");
+        } catch (Throwable e) {
+            String m = String.valueOf(e.getMessage() == null ? e.toString() : e.getMessage()).replace("\\", " ").replace("'", " ");
             js("window.__updStage&&window.__updStage('error','" + m + "')");
         }
+    }
+
+    private void openInstallSettingsFromUi() {
+        runOnUiThread(new Runnable() {
+            public void run() {
+                try {
+                    Intent i = new Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                            Uri.parse("package:" + getPackageName()));
+                    i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(i);
+                } catch (Throwable ignored) {}
+            }
+        });
     }
 
     public class Bridge {
