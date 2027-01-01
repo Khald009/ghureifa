@@ -32,8 +32,11 @@
     return `
       <h1 class="title">الغرف</h1>
       <h2 class="subtitle">${esc((Store.get().app||{}).roomsIntro||'')}</h2>
-      <button class="btn btn--ghost btn--block" data-go="/search" style="justify-content:flex-start;margin-bottom:18px">
+      <button class="btn btn--ghost btn--block" data-go="/search" style="justify-content:flex-start;margin-bottom:10px">
         ${Icons.search}<span>ابحث في <span class="num">${total}</span> قناة</span>
+      </button>
+      <button class="btn btn--ghost btn--block" data-go="/triage" style="justify-content:flex-start;margin-bottom:18px">
+        ${Icons.check}<span>افرز القنوات — مهمة / تفضل / إلغاء</span>
       </button>
       <div class="room-grid stagger">${cards}
         <button class="room-card room-card--new" id="new-room">
